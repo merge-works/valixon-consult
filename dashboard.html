@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valixon Consult · หน้าหลักของฉัน</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C2943'/%3E%3Cpath d='M20 18h7l5 16 5-16h7L34 46h-4z' fill='%238F1D3D'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0C2943;--navy-2:#071E35;--teal:#8F1D3D;--teal-dark:#74162F;--mint:#FBEBEF;
+    --bg:#F6F9FB;--ink:#102A43;--muted:#5A6B7B;--line:#E4EBF1;--white:#ffffff;
+    --accent-hi:#A92B4C;--success:#0C6B4F;--success-bg:#E6F4EF;--warning:#8A5B00;--warning-bg:#FFF5EB;
+    --shadow:0 18px 45px -20px rgba(14,42,71,.35);--shadow-sm:0 8px 24px -12px rgba(14,42,71,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Noto Sans Thai','Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;}
+  body.en{font-family:'Inter',sans-serif;line-height:1.55;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+  body.th .en-only{display:none !important;}
+  body.en .th-only{display:none !important;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1140px;margin:0 auto;gap:18px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--navy);}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo-sub{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-left:2px;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .nav-user{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;background:var(--bg);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--navy);}
+  .nav-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--white);}
+  .lang-btn{border:none;background:none;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;}
+  .lang-btn.active{background:var(--navy);color:#fff;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:11px 20px;border-radius:999px;border:none;transition:transform .12s,box-shadow .15s;text-decoration:none;}
+  .btn-primary{background:linear-gradient(135deg,#74162F 0%,#A92B4C 100%);color:#fff;box-shadow:0 10px 24px -10px rgba(143,29,61,.7);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-light{background:#fff;color:var(--navy);border:1px solid var(--line);}
+  .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line);}
+  .btn-ghost:hover{color:var(--navy);}
+
+  /* HERO WELCOME */
+  .hero{padding:44px 0 32px;}
+  .hero h1{font-size:30px;font-weight:900;color:var(--navy);letter-spacing:-.4px;margin-bottom:8px;line-height:1.35;}
+  body.en .hero h1{font-size:34px;letter-spacing:-.8px;line-height:1.2;}
+  .hero .sub{font-size:16px;color:var(--muted);}
+
+  /* STATUS BANNER (ADVISOR) */
+  .status-banner{background:var(--warning-bg);border:1.5px solid #FFD9B3;border-radius:16px;padding:22px 24px;margin-bottom:32px;display:flex;gap:16px;align-items:flex-start;}
+  .status-banner.active{background:var(--success-bg);border-color:#A8DDC6;}
+  .status-ic{width:40px;height:40px;border-radius:50%;background:#FFD9B3;color:var(--warning);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .status-banner.active .status-ic{background:#A8DDC6;color:var(--success);}
+  .status-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5;}
+  .status-body{flex:1;}
+  .status-body h4{font-size:16px;font-weight:800;color:var(--warning);margin-bottom:4px;}
+  .status-banner.active .status-body h4{color:var(--success);}
+  .status-body p{font-size:14px;color:var(--ink);line-height:1.7;}
+
+  /* STATS ROW */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:38px;}
+  .stat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:22px;}
+  .stat-lab{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;}
+  .stat-val{font-size:28px;font-weight:900;color:var(--navy);letter-spacing:-.6px;line-height:1;}
+  .stat-val small{font-size:14px;color:var(--muted);font-weight:700;margin-left:6px;}
+  .stat-sub{font-size:12.5px;color:var(--muted);margin-top:6px;}
+
+  /* MAIN GRID */
+  .main-grid{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-bottom:60px;}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:28px;}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+  .card-head h3{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.2px;}
+  .card-head a{font-size:13px;color:var(--teal);font-weight:700;}
+  .card-head a:hover{text-decoration:underline;}
+
+  .empty{padding:28px 20px;text-align:center;background:#F9FBFD;border-radius:12px;border:1.5px dashed var(--line);}
+  .empty h4{font-size:15px;color:var(--navy);font-weight:800;margin-bottom:6px;}
+  .empty p{font-size:13.5px;color:var(--muted);margin-bottom:14px;}
+
+  /* BOOKING LIST */
+  .book-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .book-item:last-child{border-bottom:none;padding-bottom:0;}
+  .book-date{width:60px;flex-shrink:0;text-align:center;background:var(--mint);color:var(--teal-dark);border-radius:10px;padding:8px 4px;}
+  .book-date .d{font-size:20px;font-weight:900;line-height:1;}
+  .book-date .m{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-top:2px;}
+  .book-body{flex:1;}
+  .book-topic{font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+  .book-meta{font-size:12.5px;color:var(--muted);margin-bottom:6px;}
+  .book-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .book-tag{font-size:11px;background:#F0F4F8;color:var(--navy);padding:3px 9px;border-radius:999px;font-weight:700;}
+  .book-cta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+  .book-time{font-weight:800;font-size:13.5px;color:var(--navy);}
+  .book-link{font-size:12.5px;color:var(--teal);font-weight:700;}
+
+  /* FOCUS CARD */
+  .focus-body{padding:12px 4px;}
+  .focus-body h4{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;}
+  .focus-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .focus-tag{font-size:12.5px;background:var(--mint);color:var(--teal-dark);padding:5px 12px;border-radius:999px;font-weight:700;}
+  .focus-desc{font-size:14px;color:var(--ink);line-height:1.8;padding:14px;background:#F9FBFD;border-radius:10px;border-left:3px solid var(--teal);margin-bottom:18px;}
+  .focus-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line);}
+  .focus-meta b{color:var(--navy);}
+
+  /* ADVISOR PICK CARD */
+  .pick-card{display:flex;gap:14px;padding:16px;background:#F9FBFD;border-radius:12px;border:1.5px solid var(--line);margin-bottom:14px;align-items:center;}
+  .pick-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:2px solid var(--mint);}
+  .pick-avatar img{width:100%;height:100%;object-fit:cover;}
+  .pick-body{flex:1;min-width:0;}
+  .pick-name{font-size:14px;font-weight:800;color:var(--navy);line-height:1.3;margin-bottom:2px;}
+  .pick-role{font-size:12px;color:var(--muted);line-height:1.5;}
+  .pick-cta{flex-shrink:0;}
+
+  /* PROFILE PREVIEW */
+  .profile-row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .profile-row:last-child{border-bottom:none;}
+  .profile-row .lab{color:var(--muted);}
+  .profile-row .val{color:var(--navy);font-weight:700;text-align:right;max-width:60%;}
+
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .main-grid{grid-template-columns:1fr;}
+    .book-item{flex-wrap:wrap;}
+    .nav-user{display:none;}
+  }
+</style>
+</head>
+<body class="th">
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><img src="assets/logo.jpg" alt="Valixon" onerror="this.style.display='none';" /></span>
+      <span>Valixon</span>
+      <span class="logo-sub th-only">คอนซัลท์</span>
+      <span class="logo-sub en-only">Consult</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-user" id="nav-user" style="display:none;">
+        <div class="nav-avatar" id="nav-avatar">?</div>
+        <span id="nav-name">—</span>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="th">TH</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="btn btn-ghost" id="logout-btn">
+        <span class="th-only">ออกจากระบบ</span>
+        <span class="en-only">Log out</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- CLIENT DASHBOARD -->
+<div id="client-view" style="display:none;">
+  <section class="hero">
+    <h1>
+      <span class="th-only">สวัสดี <span id="c-name">—</span></span>
+      <span class="en-only">Welcome, <span id="c-name-en">—</span></span>
+    </h1>
+    <p class="sub">
+      <span class="th-only">ยินดีต้อนรับสู่หน้าหลักของคุณ นี่คือภาพรวมการปรึกษาและคำแนะนำที่ปรึกษาที่ตรงกับความต้องการของคุณ</span>
+      <span class="en-only">Here's your overview: upcoming sessions and advisors matched to your focus.</span>
+    </p>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-lab th-only">การปรึกษาที่กำลังจะมาถึง</div>
+      <div class="stat-lab en-only">Upcoming sessions</div>
+      <div class="stat-val" id="c-upcoming">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-lab th-only">การปรึกษาที่เสร็จแล้ว</div>
+      <div class="stat-lab en-only">Completed sessions</div>
+      <div class="stat-val" id="c-done">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-lab th-only">หัวข้อที่สนใจ</div>
+      <div class="stat-lab en-only">Focus topics</div>
+      <div class="stat-val" id="c-topics">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-lab th-only">ยอดที่ชำระรวม</div>
+      <div class="stat-lab en-only">Total paid</div>
+      <div class="stat-val">฿<span id="c-paid">0</span></div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="th-only">การปรึกษาที่กำลังจะมาถึง</span>
+            <span class="en-only">Upcoming sessions</span>
+          </h3>
+          <a href="index.html#categories">
+            <span class="th-only">จองเพิ่ม →</span>
+            <span class="en-only">Book another →</span>
+          </a>
+        </div>
+        <div id="c-booking-list"></div>
+      </div>
+
+      <div class="card" style="margin-top:28px;">
+        <div class="card-head">
+          <h3>
+            <span class="th-only">สิ่งที่คุณบอกเราว่ากำลังเจอ</span>
+            <span class="en-only">What you told us you're facing</span>
+          </h3>
+        </div>
+        <div class="focus-body">
+          <h4 class="th-only">หัวข้อที่สนใจ</h4>
+          <h4 class="en-only">Focus topics</h4>
+          <div class="focus-tags" id="c-focus-tags"></div>
+          <div class="focus-desc" id="c-focus-desc"></div>
+          <div class="focus-meta">
+            <span>
+              <span class="th-only">บทบาท</span>
+              <span class="en-only">Role</span>:
+              <b id="c-role">—</b>
+            </span>
+            <span>
+              <span class="th-only">ด่วน</span>
+              <span class="en-only">Urgency</span>:
+              <b id="c-urg">—</b>
+            </span>
+            <span>
+              <span class="th-only">งบประมาณ</span>
+              <span class="en-only">Budget</span>:
+              <b id="c-budget">—</b>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="th-only">ที่ปรึกษาที่เราแนะนำ</span>
+            <span class="en-only">Matched advisors</span>
+          </h3>
+        </div>
+        <div id="c-picks"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADVISOR DASHBOARD -->
+<div id="advisor-view" style="display:none;">
+  <section class="hero">
+    <h1>
+      <span class="th-only">สวัสดี <span id="a-name">—</span></span>
+      <span class="en-only">Welcome, <span id="a-name-en">—</span></span>
+    </h1>
+    <p class="sub">
+      <span class="th-only">หน้าหลักที่ปรึกษาของคุณ ติดตามการจอง รายได้ และสถานะโปรไฟล์ของคุณ</span>
+      <span class="en-only">Your advisor dashboard. Track bookings, earnings, and profile status.</span>
+    </p>
+  </section>
+
+  <div class="status-banner" id="a-status">
+    <div class="status-ic" id="a-status-ic">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <div class="status-body">
+      <h4 id="a-status-h4">
+        <span class="th-only">อยู่ระหว่างตรวจสอบ</span>
+        <span class="en-only">Under review</span>
+      </h4>
+      <p id="a-status-p">
+        <span class="th-only">ทีม Valixon ได้รับใบสมัครของคุณแล้ว เรากำลังตรวจสอบประวัติและจะติดต่อนัดสัมภาษณ์ 15 นาทีภายใน 2 วันทำการ หลังสัมภาษณ์ โปรไฟล์ของคุณจะเปิดให้ลูกค้าจองทันที</span>
+        <span class="en-only">Valixon has received your application. We're reviewing your background and will reach out to schedule a 15 minute interview within 2 business days. After the interview, your profile goes live for client bookings.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-lab th-only">การจองที่กำลังจะมาถึง</div>
+      <div class="stat-lab en-only">Upcoming bookings</div>
+      <div class="stat-val" id="a-upcoming">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-lab th-only">การคุยที่เสร็จแล้ว</div>
+      <div class="stat-lab en-only">Sessions done</div>
+      <div class="stat-val" id="a-done">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-lab th-only">รายได้เดือนนี้</div>
+      <div class="stat-lab en-only">This month earnings</div>
+      <div class="stat-val">฿<span id="a-earn-month">0</span></div>
+    </div>
+    <div class="stat">
+      <div class="stat-lab th-only">คะแนนเฉลี่ย</div>
+      <div class="stat-lab en-only">Average rating</div>
+      <div class="stat-val">—</div>
+      <div class="stat-sub th-only">รอครั้งแรก</div>
+      <div class="stat-sub en-only">Awaiting first session</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="th-only">การจองที่กำลังจะมาถึง</span>
+            <span class="en-only">Upcoming bookings</span>
+          </h3>
+          <a href="#">
+            <span class="th-only">จัดการปฏิทิน →</span>
+            <span class="en-only">Manage calendar →</span>
+          </a>
+        </div>
+        <div id="a-booking-list"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="th-only">สรุปโปรไฟล์ของคุณ</span>
+            <span class="en-only">Your profile</span>
+          </h3>
+        </div>
+        <div id="a-profile"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+  // Language switch
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang');
+      document.body.classList.toggle('en', lang === 'en');
+      document.body.classList.toggle('th', lang === 'th');
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  // TOPIC MAP
+  var TOPICS = {
+    new_clinic: {th:'เปิดคลินิกแรก', en:'Opening your first clinic'},
+    partner_conflict: {th:'หุ้นส่วนและสัญญาผู้ถือหุ้น', en:'Partners & shareholder agreements'},
+    marketing: {th:'การตลาดและคนไข้ใหม่', en:'Marketing & new patients'},
+    team_hr: {th:'บริหารทีมและ HR', en:'Team & HR management'},
+    finance_tax: {th:'การเงินและภาษีคลินิก', en:'Clinic finance & tax'},
+    ma_exit: {th:'ซื้อ ขาย และวางแผนออก', en:'Buy / sell / exit planning'},
+    regulation: {th:'อย. และกฎหมายสาธารณสุข', en:'FDA & health regulation'},
+    wellness: {th:'Wellness & Lifestyle Dentistry', en:'Wellness & Lifestyle Dentistry'},
+    tech_ai: {th:'เทคโนโลยีและ AI ในคลินิก', en:'Tech & AI in the clinic'},
+    patient_lawsuit: {th:'ถูกคนไข้ฟ้องร้องคลินิก / สถานพยาบาล', en:'Patient complaints and lawsuits'},
+    burnout_wellbeing: {th:'Burnout, lifestyle และจิตวิทยาในการทำงาน', en:'Burnout, lifestyle & work psychology'}
+  };
+  var ROLES = {
+    new_grad: {th:'ทันตแพทย์เพิ่งจบ', en:'New grad dentist'},
+    associate: {th:'หมอประจำคลินิก', en:'Associate dentist'},
+    clinic_owner: {th:'เจ้าของคลินิก', en:'Clinic owner'},
+    multi_owner: {th:'เจ้าของหลายสาขา', en:'Multi-location owner'},
+    manager: {th:'ผู้จัดการคลินิก', en:'Clinic manager'},
+    investor: {th:'นักลงทุน / กำลังหาซื้อ', en:'Investor / buyer'},
+    exiting: {th:'กำลังขายคลินิก', en:'Selling a clinic'},
+    other: {th:'อื่น ๆ', en:'Other'}
+  };
+  var URGENCY = {
+    week: {th:'ภายในสัปดาห์นี้', en:'This week'},
+    month: {th:'ภายในเดือนนี้', en:'This month'},
+    exploring: {th:'ยังสำรวจก่อน', en:'Just exploring'}
+  };
+  var BUDGETS = {
+    under_1m:'น้อยกว่า 1 ล้านบาท', '1_3m':'1 ถึง 3 ล้านบาท', '3_10m':'3 ถึง 10 ล้านบาท',
+    '10_30m':'10 ถึง 30 ล้านบาท', '30m_plus':'มากกว่า 30 ล้านบาท', na:'ไม่เกี่ยวกับเงิน'
+  };
+  var KOOK = {
+    id:'kook', name_th:'ทพญ. Nitthakarn Detkhrut (คุก)', name_en:'Dr. Nitthakarn Detkhrut (Kook)',
+    role_th:'Wellness & Lifestyle Dentist · พาร์ตเนอร์ Valixon', role_en:'Wellness & Lifestyle Dentist · Partner, Valixon',
+    expertise:['wellness','new_clinic','marketing'], photo:'assets/kook-1.jpg'
+  };
+  var ADVISORS = [KOOK];
+
+  // Load session
+  var session, user;
+  try {
+    session = JSON.parse(localStorage.getItem('valixon_consult_session') || 'null');
+    var users = JSON.parse(localStorage.getItem('valixon_consult_users') || '{}');
+    user = session ? users[session.email] : null;
+  } catch(e){}
+
+  if (!session || !user){
+    window.location.href = 'login.html';
+  }
+
+  // Nav user
+  var navU = document.getElementById('nav-user');
+  var navA = document.getElementById('nav-avatar');
+  var navN = document.getElementById('nav-name');
+  if (session){
+    var displayName = (user.first_name || session.name || session.email.split('@')[0]);
+    navU.style.display = 'flex';
+    navA.textContent = (displayName.charAt(0) || '?').toUpperCase();
+    navN.textContent = displayName;
+  }
+
+  // Logout
+  document.getElementById('logout-btn').addEventListener('click', function(){
+    localStorage.removeItem('valixon_consult_session');
+    window.location.href = 'login.html';
+  });
+
+  // Bookings
+  var bookings = [];
+  try { bookings = JSON.parse(localStorage.getItem('valixon_consult_bookings') || '[]'); } catch(e){}
+
+  function fmtDate(iso){
+    try {
+      var d = new Date(iso);
+      return { d: d.getDate(), m: ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()] };
+    } catch(e){ return {d:'-', m:'—'}; }
+  }
+
+  function renderClientView(){
+    document.getElementById('client-view').style.display = 'block';
+    var name = (user.first_name || session.name || '');
+    document.getElementById('c-name').textContent = name;
+    document.getElementById('c-name-en').textContent = name;
+
+    var mine = bookings.filter(function(b){ return b.client_email === session.email; });
+    var upcoming = mine.filter(function(b){ return b.status !== 'completed' && b.status !== 'cancelled'; });
+    var done = mine.filter(function(b){ return b.status === 'completed'; });
+    document.getElementById('c-upcoming').textContent = upcoming.length;
+    document.getElementById('c-done').textContent = done.length;
+    document.getElementById('c-topics').textContent = (user.focus_topics || []).length;
+    var paid = mine.reduce(function(s,b){ return s + (b.price || 0); }, 0);
+    document.getElementById('c-paid').textContent = paid.toLocaleString();
+
+    // Booking list
+    var bl = document.getElementById('c-booking-list');
+    if (!upcoming.length){
+      bl.innerHTML = '<div class="empty"><h4>' +
+        (document.body.classList.contains('en') ? 'No sessions booked yet' : 'ยังไม่มีการจอง') +
+        '</h4><p>' +
+        (document.body.classList.contains('en') ? 'Browse topics and book your first 30 minute session.' : 'เลือกหัวข้อที่สนใจและจองคุยครั้งแรก 30 นาที') +
+        '</p><a class="btn btn-primary" href="index.html#categories">' +
+        (document.body.classList.contains('en') ? 'Browse topics' : 'ดูหัวข้อทั้งหมด') +
+        '</a></div>';
+    } else {
+      bl.innerHTML = upcoming.map(function(b){
+        var fd = fmtDate(b.date);
+        var en = document.body.classList.contains('en');
+        return '<div class="book-item">' +
+          '<div class="book-date"><div class="d">' + fd.d + '</div><div class="m">' + fd.m + '</div></div>' +
+          '<div class="book-body"><div class="book-topic">' + (en ? (TOPICS[b.topic] ? TOPICS[b.topic].en : b.topic) : (TOPICS[b.topic] ? TOPICS[b.topic].th : b.topic)) + '</div>' +
+          '<div class="book-meta">' + (en ? 'with ' : 'กับ ') + (b.advisor_name || 'Dr. Kook') + ' · ' + (b.time || '') + '</div>' +
+          '</div>' +
+          '<div class="book-cta"><div class="book-time">฿' + (b.price || 900) + '</div>' +
+          '<a class="book-link" href="#">' + (en ? 'Open session →' : 'เปิดการประชุม →') + '</a></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Focus
+    var ft = document.getElementById('c-focus-tags');
+    var en = document.body.classList.contains('en');
+    ft.innerHTML = (user.focus_topics || []).map(function(t){
+      return '<span class="focus-tag">' + (en ? (TOPICS[t]?TOPICS[t].en:t) : (TOPICS[t]?TOPICS[t].th:t)) + '</span>';
+    }).join('') || '<span class="focus-tag">—</span>';
+    document.getElementById('c-focus-desc').textContent = user.focus_detail || '—';
+    document.getElementById('c-role').textContent = ROLES[user.role_type] ? ROLES[user.role_type].th : '—';
+    document.getElementById('c-urg').textContent = URGENCY[user.urgency] ? URGENCY[user.urgency].th : '—';
+    document.getElementById('c-budget').textContent = BUDGETS[user.budget] || '—';
+
+    // Advisor picks (match by expertise overlap)
+    var picks = ADVISORS.map(function(a){
+      var overlap = (user.focus_topics || []).filter(function(t){ return a.expertise.indexOf(t) !== -1; }).length;
+      return { a: a, score: overlap };
+    }).sort(function(x,y){ return y.score - x.score; });
+
+    document.getElementById('c-picks').innerHTML = picks.map(function(p){
+      var a = p.a;
+      var topicArg = (user.focus_topics && user.focus_topics[0]) || 'wellness';
+      return '<div class="pick-card">' +
+        '<div class="pick-avatar"><img src="' + a.photo + '" alt="' + a.name_en + '" onerror="this.parentElement.innerHTML=\'K\';" /></div>' +
+        '<div class="pick-body"><div class="pick-name">' + (en ? a.name_en : a.name_th) + '</div>' +
+        '<div class="pick-role">' + (en ? a.role_en : a.role_th) + '</div></div>' +
+        '<div class="pick-cta"><a class="btn btn-primary" href="book.html?topic=' + topicArg + '&advisor=' + a.id + '" style="padding:8px 14px;font-size:12.5px;">' +
+        (en ? 'Book' : 'จองคุย') + '</a></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderAdvisorView(){
+    document.getElementById('advisor-view').style.display = 'block';
+    var name = (user.first_name || session.name || '');
+    document.getElementById('a-name').textContent = name;
+    document.getElementById('a-name-en').textContent = name;
+
+    // Status
+    var isActive = (user.status === 'active');
+    var banner = document.getElementById('a-status');
+    if (isActive){
+      banner.classList.add('active');
+      document.getElementById('a-status-ic').innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      document.getElementById('a-status-h4').innerHTML = '<span class="th-only">โปรไฟล์ของคุณเปิดใช้งานแล้ว</span><span class="en-only">Your profile is live</span>';
+      document.getElementById('a-status-p').innerHTML = '<span class="th-only">ลูกค้าสามารถค้นพบและจองคุยกับคุณได้แล้ว อย่าลืมเช็กปฏิทินและเวลาที่สะดวกให้ทันสมัย</span><span class="en-only">Clients can discover and book you. Keep your calendar and available slots up to date.</span>';
+    }
+
+    var mine = bookings.filter(function(b){ return b.advisor_id === (user.advisor_id || 'pending'); });
+    var upcoming = mine.filter(function(b){ return b.status !== 'completed' && b.status !== 'cancelled'; });
+    var done = mine.filter(function(b){ return b.status === 'completed'; });
+    document.getElementById('a-upcoming').textContent = upcoming.length;
+    document.getElementById('a-done').textContent = done.length;
+    var now = new Date();
+    var monthEarn = done.filter(function(b){ try { var d=new Date(b.date); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear(); } catch(e){return false;} }).reduce(function(s,b){ return s + (b.advisor_share || 630); }, 0);
+    document.getElementById('a-earn-month').textContent = monthEarn.toLocaleString();
+
+    // Booking list
+    var bl = document.getElementById('a-booking-list');
+    var en = document.body.classList.contains('en');
+    if (!upcoming.length){
+      bl.innerHTML = '<div class="empty"><h4>' +
+        (en ? (isActive ? 'No bookings yet' : 'Pending interview') : (isActive ? 'ยังไม่มีการจอง' : 'รอสัมภาษณ์')) +
+        '</h4><p>' +
+        (en ? (isActive ? 'Clients browsing your profile will book here. Share your advisor link to speed things up.' : 'Once your interview is complete, bookings from clients will appear here.') : (isActive ? 'เมื่อลูกค้าจองคุยกับคุณ รายการจะโผล่ที่นี่ แชร์ลิงก์โปรไฟล์เพื่อเร่งการจองได้' : 'หลังสัมภาษณ์เสร็จ การจองของลูกค้าจะโผล่ที่นี่')) +
+        '</p></div>';
+    } else {
+      bl.innerHTML = upcoming.map(function(b){
+        var fd = fmtDate(b.date);
+        return '<div class="book-item">' +
+          '<div class="book-date"><div class="d">' + fd.d + '</div><div class="m">' + fd.m + '</div></div>' +
+          '<div class="book-body"><div class="book-topic">' + (en ? (TOPICS[b.topic] ? TOPICS[b.topic].en : b.topic) : (TOPICS[b.topic] ? TOPICS[b.topic].th : b.topic)) + '</div>' +
+          '<div class="book-meta">' + (en ? 'Client: ' : 'ลูกค้า: ') + (b.client_name || b.client_email) + ' · ' + (b.time || '') + '</div>' +
+          '</div>' +
+          '<div class="book-cta"><div class="book-time">฿' + (b.advisor_share || 630) + '</div>' +
+          '<a class="book-link" href="#">' + (en ? 'Prep notes →' : 'ดูโน้ต →') + '</a></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Profile summary
+    var p = document.getElementById('a-profile');
+    var rows = [
+      [en?'Current role':'ตำแหน่งปัจจุบัน', user.current_role || '—'],
+      [en?'Years':'ประสบการณ์', (user.years_experience || '—') + (en?' yrs':' ปี')],
+      [en?'Topics':'หัวข้อ', (user.expertise || []).map(function(t){ return (en && TOPICS[t]) ? TOPICS[t].en : (TOPICS[t] ? TOPICS[t].th : t); }).join(', ') || '—'],
+      [en?'Languages':'ภาษา', user.languages || 'th-en'],
+      [en?'Payout bank':'บัญชีรับเงิน', user.bank || '—'],
+      [en?'Earnings share':'ส่วนแบ่งรายได้', (en ? '70% · ฿630 per session, before VAT' : '70% · ฿630 ต่อครั้ง (ก่อน VAT)')]
+    ];
+    p.innerHTML = rows.map(function(r){
+      return '<div class="profile-row"><span class="lab">' + r[0] + '</span><span class="val">' + r[1] + '</span></div>';
+    }).join('');
+  }
+
+  // Render by role
+  if (session && user){
+    if (session.role === 'advisor'){ renderAdvisorView(); }
+    else { renderClientView(); }
+  }
+</script>
+</body>
+</html>

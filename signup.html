@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valixon Consult · สมัครขอคำปรึกษา</title>
+<meta name="description" content="สมัครใช้งาน Valixon Consult เพื่อเริ่มขอคำปรึกษาจากผู้เชี่ยวชาญวงการทันตกรรม เริ่มต้น 900 บาท / 30 นาที" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C2943'/%3E%3Cpath d='M20 18h7l5 16 5-16h7L34 46h-4z' fill='%238F1D3D'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0C2943;--navy-2:#071E35;--teal:#8F1D3D;--teal-dark:#74162F;--mint:#FBEBEF;
+    --bg:#F6F9FB;--ink:#102A43;--muted:#5A6B7B;--line:#E4EBF1;--white:#ffffff;
+    --accent-hi:#A92B4C;--success:#0C6B4F;--success-bg:#E6F4EF;
+    --shadow:0 18px 45px -20px rgba(14,42,71,.35);--shadow-sm:0 8px 24px -12px rgba(14,42,71,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Noto Sans Thai','Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;}
+  body.en{font-family:'Inter',sans-serif;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px;}
+  body.th .en-only{display:none !important;}
+  body.en .th-only{display:none !important;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,249,251,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1140px;margin:0 auto;gap:18px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--navy);}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo-sub{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-left:2px;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--white);}
+  .lang-btn{border:none;background:none;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;}
+  .lang-btn.active{background:var(--navy);color:#fff;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:13px 24px;border-radius:999px;border:none;transition:transform .12s,box-shadow .15s;text-decoration:none;}
+  .btn-primary{background:linear-gradient(135deg,#74162F 0%,#A92B4C 100%);color:#fff;box-shadow:0 10px 24px -10px rgba(143,29,61,.7);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(143,29,61,.85);}
+  .btn-light{background:#fff;color:var(--navy);border:1px solid var(--line);}
+  .btn-nav{padding:10px 20px;font-size:14px;}
+
+  /* HEADER */
+  .form-head{padding:48px 0 32px;}
+  .back-link{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:700;font-size:14px;margin-bottom:22px;}
+  .form-head h1{font-size:34px;font-weight:900;color:var(--navy);letter-spacing:-.4px;margin-bottom:12px;line-height:1.35;}
+  body.en .form-head h1{font-size:40px;letter-spacing:-1px;line-height:1.15;}
+  .form-head p{font-size:16.5px;color:var(--muted);max-width:620px;}
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+  .pill{background:var(--mint);color:var(--teal-dark);font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;}
+
+  /* FORM */
+  .form-card{background:#fff;border-radius:22px;padding:40px;margin-bottom:60px;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
+  .form-section{padding:26px 0;border-top:1px solid var(--line);}
+  .form-section:first-of-type{border-top:none;padding-top:0;}
+  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .section-num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;}
+  .section-title{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.2px;}
+  .section-desc{font-size:14px;color:var(--muted);margin-left:42px;margin-top:-16px;margin-bottom:18px;line-height:1.7;}
+
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  .row-full{grid-template-columns:1fr;}
+  .field{display:flex;flex-direction:column;gap:7px;}
+  .field label{font-size:14px;font-weight:700;color:var(--navy);}
+  .field .req{color:var(--teal);margin-left:3px;}
+  .field .hint{font-size:12.5px;color:var(--muted);font-weight:500;}
+  input[type="text"],input[type="email"],input[type="tel"],input[type="password"],textarea,select{
+    width:100%;padding:12px 14px;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#F9FBFD;border:1.5px solid var(--line);border-radius:12px;transition:.15s;
+  }
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(143,29,61,.1);}
+  textarea{resize:vertical;min-height:120px;font-family:inherit;line-height:1.7;}
+  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235A6B7B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer;}
+
+  /* FOCUS TOPIC CHECKS */
+  .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .check-item{position:relative;}
+  .check-item input{position:absolute;opacity:0;pointer-events:none;}
+  .check-item label{display:flex;gap:11px;align-items:flex-start;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#F9FBFD;transition:.15s;font-size:14.5px;color:var(--ink);font-weight:600;line-height:1.5;}
+  .check-item label:hover{border-color:var(--teal);background:#fff;}
+  .check-item input:checked + label{border-color:var(--teal);background:var(--mint);color:var(--teal-dark);font-weight:700;}
+  .check-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--line);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:#fff;}
+  .check-item input:checked + label .check-box{border-color:var(--teal-dark);background:var(--teal-dark);}
+  .check-box svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
+  .check-item input:checked + label .check-box svg{opacity:1;}
+
+  /* ROLE CARDS */
+  .role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px;}
+  .role-pill{position:relative;}
+  .role-pill input{position:absolute;opacity:0;pointer-events:none;}
+  .role-pill label{display:block;padding:14px 10px;border:1.5px solid var(--line);border-radius:12px;background:#F9FBFD;cursor:pointer;text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);transition:.15s;line-height:1.5;}
+  .role-pill label:hover{border-color:var(--teal);color:var(--navy);}
+  .role-pill input:checked + label{border-color:var(--teal);background:var(--mint);color:var(--teal-dark);}
+
+  /* URGENCY PILLS */
+  .urgency-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .urgency{position:relative;}
+  .urgency input{position:absolute;opacity:0;pointer-events:none;}
+  .urgency label{display:block;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#F9FBFD;cursor:pointer;text-align:center;transition:.15s;}
+  .urgency label strong{display:block;font-size:15px;color:var(--navy);font-weight:800;margin-bottom:2px;}
+  .urgency label span{font-size:12.5px;color:var(--muted);}
+  .urgency input:checked + label{border-color:var(--teal);background:var(--mint);}
+  .urgency input:checked + label strong{color:var(--teal-dark);}
+
+  /* AGREE */
+  .agree-block{background:#F9FBFD;border:1.5px solid var(--line);border-radius:14px;padding:22px;margin-top:10px;}
+  .agree-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+  .agree-item:last-child{margin-bottom:0;}
+  .agree-item input[type="checkbox"]{width:20px;height:20px;accent-color:var(--teal-dark);flex-shrink:0;margin-top:3px;cursor:pointer;}
+  .agree-item label{font-size:14px;color:var(--ink);line-height:1.7;font-weight:500;cursor:pointer;}
+  .agree-item label b{color:var(--navy);font-weight:800;}
+
+  .submit-row{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap;}
+  .submit-row .note{font-size:13.5px;color:var(--muted);flex:1;min-width:220px;}
+
+  /* SUCCESS SCREEN */
+  .success{display:none;background:#fff;border-radius:22px;padding:56px 40px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--line);margin-bottom:60px;}
+  .success.show{display:block;}
+  .success-ic{width:80px;height:80px;border-radius:50%;background:var(--success-bg);color:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
+  .success-ic svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .success h2{font-size:28px;color:var(--navy);font-weight:900;letter-spacing:-.4px;margin-bottom:12px;}
+  .success p{font-size:16px;color:var(--muted);max-width:520px;margin:0 auto 10px;line-height:1.8;}
+  .success-cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+  @media (max-width:720px){
+    .row{grid-template-columns:1fr;}
+    .check-grid,.role-grid,.urgency-row{grid-template-columns:1fr;}
+    .form-card{padding:24px 20px;}
+    .section-desc{margin-left:0;}
+    .form-head h1{font-size:28px;}
+    body.en .form-head h1{font-size:32px;}
+  }
+</style>
+</head>
+<body class="th">
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><img src="assets/logo.jpg" alt="Valixon" onerror="this.style.display='none';" /></span>
+      <span>Valixon</span>
+      <span class="logo-sub th-only">คอนซัลท์</span>
+      <span class="logo-sub en-only">Consult</span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="th">TH</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="login.html" class="btn btn-light btn-nav th-only">มีบัญชีแล้ว เข้าสู่ระบบ</a>
+      <a href="login.html" class="btn btn-light btn-nav en-only">Already have an account? Log in</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section class="form-head">
+  <a href="index.html" class="back-link">
+    <span>←</span>
+    <span class="th-only">กลับหน้าหลัก</span>
+    <span class="en-only">Back to home</span>
+  </a>
+  <h1>
+    <span class="th-only">สมัครขอคำปรึกษาบน Valixon Consult</span>
+    <span class="en-only">Sign up to get consults on Valixon Consult</span>
+  </h1>
+  <p>
+    <span class="th-only">สร้างบัญชีเพื่อจองคุยกับที่ปรึกษาตัวจริงของวงการทันตกรรม บอกเราว่าคุณกำลังเจอเรื่องอะไรเพื่อให้ระบบจับคู่กับที่ปรึกษาที่ตรงที่สุด ไม่มีค่าสมัคร จ่ายเฉพาะตอนจอง เริ่มต้น 900 บาท / 30 นาที</span>
+    <span class="en-only">Create an account to book 1 on 1 sessions with real operators in Thailand's dental industry. Tell us what you're facing and we'll match you with the right advisor. Free to sign up. You only pay when you book. Starting at THB 900 / 30 min session.</span>
+  </p>
+  <div class="pill-row">
+    <span class="pill th-only">ไม่มีค่าสมัคร</span>
+    <span class="pill en-only">No signup fee</span>
+    <span class="pill th-only">เริ่มต้นจาก 900 บาท / 30 นาที</span>
+    <span class="pill en-only">Starting at THB 900 / 30 min</span>
+    <span class="pill th-only">ยกเลิกฟรีก่อนคุย 24 ชั่วโมง</span>
+    <span class="pill en-only">Free cancellation 24h before</span>
+  </div>
+</section>
+
+<!-- SUCCESS SCREEN -->
+<section class="success" id="success">
+  <div class="success-ic">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  </div>
+  <h2>
+    <span class="th-only">บัญชีของคุณพร้อมใช้งานแล้ว</span>
+    <span class="en-only">Your account is ready</span>
+  </h2>
+  <p>
+    <span class="th-only">ยินดีต้อนรับสู่ Valixon Consult ระบบบันทึกเรื่องที่คุณต้องการคุยไว้แล้ว และเราแนะนำที่ปรึกษาที่ตรงกับความต้องการของคุณไว้ในหน้าหลักของคุณ</span>
+    <span class="en-only">Welcome to Valixon Consult. We've saved what you want to discuss and matched you with the advisors who fit best, right on your dashboard.</span>
+  </p>
+  <div class="success-cta">
+    <a href="dashboard.html" class="btn btn-primary th-only">ไปที่หน้าหลักของฉัน</a>
+    <a href="dashboard.html" class="btn btn-primary en-only">Go to my dashboard</a>
+    <a href="index.html" class="btn btn-light th-only">ดูหัวข้อปรึกษาทั้งหมด</a>
+    <a href="index.html" class="btn btn-light en-only">Browse all topics</a>
+  </div>
+</section>
+
+<!-- FORM -->
+<form class="form-card" id="signup-form" novalidate>
+
+  <!-- 1. ACCOUNT -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-title th-only">ข้อมูลบัญชี</div>
+      <div class="section-title en-only">Account info</div>
+    </div>
+    <p class="section-desc th-only">ข้อมูลนี้ใช้เข้าสู่ระบบและติดต่อกลับ ไม่เผยแพร่ต่อสาธารณะ</p>
+    <p class="section-desc en-only">Used to sign in and reach you. Not shown publicly.</p>
+
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ชื่อ จริง <span class="req">*</span></label>
+        <label class="en-only">First name <span class="req">*</span></label>
+        <input type="text" name="first_name" required />
+      </div>
+      <div class="field">
+        <label class="th-only">นามสกุล <span class="req">*</span></label>
+        <label class="en-only">Last name <span class="req">*</span></label>
+        <input type="text" name="last_name" required />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">อีเมล <span class="req">*</span></label>
+        <label class="en-only">Email <span class="req">*</span></label>
+        <input type="email" name="email" required />
+      </div>
+      <div class="field">
+        <label class="th-only">เบอร์โทรศัพท์ <span class="req">*</span></label>
+        <label class="en-only">Mobile phone <span class="req">*</span></label>
+        <input type="tel" name="phone" required placeholder="08x-xxx-xxxx" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">Line ID (แนะนำ)</label>
+        <label class="en-only">Line ID (recommended)</label>
+        <input type="text" name="line_id" />
+        <span class="hint th-only">ใช้ส่งลิงก์จองและเตือนก่อนคุย</span>
+        <span class="hint en-only">Used for booking confirmations and reminders</span>
+      </div>
+      <div class="field">
+        <label class="th-only">จังหวัดที่อาศัยอยู่ปัจจุบัน</label>
+        <label class="en-only">Current province of residence</label>
+        <input type="text" name="province" placeholder="กรุงเทพมหานคร" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ตั้งรหัสผ่าน <span class="req">*</span></label>
+        <label class="en-only">Create a password <span class="req">*</span></label>
+        <input type="password" name="password" required minlength="8" autocomplete="new-password" />
+        <span class="hint th-only">อย่างน้อย 8 ตัวอักษร</span>
+        <span class="hint en-only">At least 8 characters</span>
+      </div>
+      <div class="field">
+        <label class="th-only">ยืนยันรหัสผ่าน <span class="req">*</span></label>
+        <label class="en-only">Confirm password <span class="req">*</span></label>
+        <input type="password" name="password_confirm" required minlength="8" autocomplete="new-password" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. YOUR ROLE -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-title th-only">คุณอยู่ตำแหน่งไหนในวงการทันตกรรม</div>
+      <div class="section-title en-only">Where are you in the dental industry</div>
+    </div>
+    <p class="section-desc th-only">ช่วยให้ที่ปรึกษาเตรียมบทสนทนาให้ตรงกับสถานการณ์ของคุณ</p>
+    <p class="section-desc en-only">Helps advisors prep for your situation.</p>
+
+    <div class="role-grid">
+      <div class="role-pill"><input type="radio" id="r1" name="role_type" value="new_grad" /><label for="r1"><span class="th-only">ทันตแพทย์เพิ่งจบ</span><span class="en-only">New grad dentist</span></label></div>
+      <div class="role-pill"><input type="radio" id="r2" name="role_type" value="associate" /><label for="r2"><span class="th-only">หมอประจำคลินิก</span><span class="en-only">Associate dentist</span></label></div>
+      <div class="role-pill"><input type="radio" id="r3" name="role_type" value="clinic_owner" /><label for="r3"><span class="th-only">เจ้าของคลินิก</span><span class="en-only">Clinic owner</span></label></div>
+      <div class="role-pill"><input type="radio" id="r4" name="role_type" value="multi_owner" /><label for="r4"><span class="th-only">เจ้าของหลายสาขา</span><span class="en-only">Multi-location owner</span></label></div>
+      <div class="role-pill"><input type="radio" id="r5" name="role_type" value="manager" /><label for="r5"><span class="th-only">ผู้จัดการคลินิก</span><span class="en-only">Clinic manager</span></label></div>
+      <div class="role-pill"><input type="radio" id="r6" name="role_type" value="investor" /><label for="r6"><span class="th-only">นักลงทุน / กำลังหาซื้อ</span><span class="en-only">Investor / buyer</span></label></div>
+      <div class="role-pill"><input type="radio" id="r7" name="role_type" value="exiting" /><label for="r7"><span class="th-only">กำลังขายคลินิก</span><span class="en-only">Selling a clinic</span></label></div>
+      <div class="role-pill"><input type="radio" id="r8" name="role_type" value="other" /><label for="r8"><span class="th-only">อื่น ๆ</span><span class="en-only">Other</span></label></div>
+    </div>
+  </div>
+
+  <!-- 3. FOCUS / NEED -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-title th-only">เรื่องที่คุณต้องการคำปรึกษาเป็นหลัก</div>
+      <div class="section-title en-only">What you need help with (your focus)</div>
+    </div>
+    <p class="section-desc th-only">เลือกหัวข้อที่คุณสนใจมากที่สุด (เลือกได้ไม่เกิน 3) แล้วเขียนเล่าสั้น ๆ ว่าตอนนี้เจออะไร ข้อมูลนี้จะส่งไปให้ที่ปรึกษาก่อนเริ่มคุยเพื่อให้ไม่เสียเวลาถามซ้ำ</p>
+    <p class="section-desc en-only">Pick up to 3 topics you care about most, then describe what you're facing. We share this with the advisor before the call so no time is wasted getting up to speed.</p>
+
+    <label style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:10px;display:block;">
+      <span class="th-only">หัวข้อที่สนใจ</span>
+      <span class="en-only">Topics you care about</span>
+    </label>
+    <div class="check-grid">
+      <div class="check-item"><input type="checkbox" id="t1" name="focus_topics" value="new_clinic" /><label for="t1"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เปิดคลินิกแรก</span><span class="en-only">Opening your first clinic</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t2" name="focus_topics" value="partner_conflict" /><label for="t2"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">หุ้นส่วนและสัญญาผู้ถือหุ้น</span><span class="en-only">Partners and shareholder agreements</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t3" name="focus_topics" value="marketing" /><label for="t3"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">การตลาดและคนไข้ใหม่</span><span class="en-only">Marketing and new patient flow</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t4" name="focus_topics" value="team_hr" /><label for="t4"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">บริหารทีมและ HR</span><span class="en-only">Team and HR management</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t5" name="focus_topics" value="finance_tax" /><label for="t5"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">การเงินและภาษีคลินิก</span><span class="en-only">Clinic finance and tax</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t6" name="focus_topics" value="ma_exit" /><label for="t6"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ซื้อ ขาย และวางแผนออก</span><span class="en-only">Buying, selling, exit planning</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t7" name="focus_topics" value="regulation" /><label for="t7"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">อย. และกฎหมายสาธารณสุข</span><span class="en-only">FDA and health regulation</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t8" name="focus_topics" value="wellness" /><label for="t8"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">Wellness &amp; Lifestyle Dentistry</span><span class="en-only">Wellness &amp; Lifestyle Dentistry</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t9" name="focus_topics" value="tech_ai" /><label for="t9"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เทคโนโลยีและ AI ในคลินิก</span><span class="en-only">Tech and AI in the clinic</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="t10" name="focus_topics" value="patient_lawsuit" /><label for="t10"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ถูกคนไข้ฟ้องร้องคลินิก / สถานพยาบาล</span><span class="en-only">Patient complaints and lawsuits</span></span></label></div>
+    </div>
+
+    <div class="row row-full" style="margin-top:22px;">
+      <div class="field">
+        <label class="th-only">อธิบายเรื่องที่กำลังเจอ <span class="req">*</span></label>
+        <label class="en-only">Tell us what you're facing right now <span class="req">*</span></label>
+        <textarea name="focus_detail" required placeholder="เช่น กำลังจะเปิดคลินิกแรกเดือนหน้าที่สีลม งบ 2.5 ล้าน ยังไม่แน่ใจว่าจะจดบุคคลธรรมดาหรือจดนิติบุคคล และสับสนเรื่องการขอ อย. ไม่รู้ว่าต้องเตรียมอะไรบ้าง"></textarea>
+        <span class="hint th-only">อย่างน้อย 50 คำ ยิ่งละเอียดเท่าไหร่ ที่ปรึกษายิ่งช่วยได้ตรงจุด</span>
+        <span class="hint en-only">At least 50 words. The more detail you give, the more targeted the advice.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. URGENCY -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-title th-only">ด่วนแค่ไหน</div>
+      <div class="section-title en-only">How urgent</div>
+    </div>
+    <p class="section-desc th-only">เลือกช่วงเวลาที่คุณอยากคุย ระบบจะแนะนำที่ปรึกษาที่มีเวลาว่างในช่วงนั้น</p>
+    <p class="section-desc en-only">Pick your ideal timeframe so we can suggest advisors with matching availability.</p>
+
+    <div class="urgency-row">
+      <div class="urgency"><input type="radio" id="u1" name="urgency" value="week" checked /><label for="u1"><strong class="th-only">ภายในสัปดาห์นี้</strong><strong class="en-only">This week</strong><span class="th-only">ต้องการคำตอบด่วน</span><span class="en-only">Need answers now</span></label></div>
+      <div class="urgency"><input type="radio" id="u2" name="urgency" value="month" /><label for="u2"><strong class="th-only">ภายในเดือนนี้</strong><strong class="en-only">This month</strong><span class="th-only">วางแผนล่วงหน้า</span><span class="en-only">Planning ahead</span></label></div>
+      <div class="urgency"><input type="radio" id="u3" name="urgency" value="exploring" /><label for="u3"><strong class="th-only">ยังไม่รีบ ดูของก่อน</strong><strong class="en-only">Just exploring</strong><span class="th-only">สำรวจก่อนตัดสินใจ</span><span class="en-only">Browsing before deciding</span></label></div>
+    </div>
+
+    <div class="row" style="margin-top:22px;">
+      <div class="field">
+        <label class="th-only">งบประมาณที่เกี่ยวข้อง (ไม่บังคับ)</label>
+        <label class="en-only">Budget involved (optional)</label>
+        <select name="budget">
+          <option value="">— เลือกช่วงงบ —</option>
+          <option value="under_1m">น้อยกว่า 1 ล้านบาท</option>
+          <option value="1_3m">1 ถึง 3 ล้านบาท</option>
+          <option value="3_10m">3 ถึง 10 ล้านบาท</option>
+          <option value="10_30m">10 ถึง 30 ล้านบาท</option>
+          <option value="30m_plus">มากกว่า 30 ล้านบาท</option>
+          <option value="na">ไม่เกี่ยวกับเงิน</option>
+        </select>
+        <span class="hint th-only">เช่น งบเปิดคลินิก รายได้ที่คาดหวัง ความเสียหายที่อาจเกิดขึ้น หรือมูลค่าดีลที่กำลังพิจารณา</span>
+        <span class="hint en-only">E.g. clinic setup budget, expected revenue, potential damages, or the size of a deal you're weighing.</span>
+      </div>
+      <div class="field">
+        <label class="th-only">ภาษาที่สะดวกคุย</label>
+        <label class="en-only">Preferred language</label>
+        <select name="language">
+          <option value="th" selected>ไทย</option>
+          <option value="th-en">ไทย หรือ อังกฤษ ก็ได้</option>
+          <option value="en">อังกฤษ เท่านั้น</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. AGREE -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-title th-only">ยืนยัน</div>
+      <div class="section-title en-only">Confirm</div>
+    </div>
+
+    <div class="agree-block">
+      <div class="agree-item">
+        <input type="checkbox" id="a1" required />
+        <label for="a1">
+          <span class="th-only">ข้าพเจ้ายอมรับ<b> เงื่อนไขการใช้งาน</b> และ<b> นโยบายความเป็นส่วนตัว PDPA</b> ของ Valixon Consult</span>
+          <span class="en-only">I accept the <b>Terms of Service</b> and <b>PDPA Privacy Policy</b> of Valixon Consult.</span>
+        </label>
+      </div>
+      <div class="agree-item">
+        <input type="checkbox" id="a2" required />
+        <label for="a2">
+          <span class="th-only">ข้าพเจ้าเข้าใจว่า<b> ค่าบริการเริ่มต้น 900 บาท / 30 นาที</b> ที่ปรึกษาแต่ละคนตั้งราคาเองได้ ชำระตอนจอง ยกเลิกฟรีก่อนคุย 24 ชั่วโมง</span>
+          <span class="en-only">I understand the fee <b>starts at THB 900 / 30 min</b> and each advisor sets their own rate. Charged at booking, with free cancellation up to 24 hours prior.</span>
+        </label>
+      </div>
+      <div class="agree-item">
+        <input type="checkbox" id="a3" />
+        <label for="a3">
+          <span class="th-only">ส่งข้อมูลเกี่ยวกับที่ปรึกษาใหม่และเทคนิคที่เหมาะกับสถานการณ์ของฉันทาง Line หรืออีเมล (ไม่บังคับ)</span>
+          <span class="en-only">Send me new advisor recommendations and tips relevant to my situation via Line or email (optional).</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn btn-primary th-only">สร้างบัญชีและไปที่หน้าหลัก</button>
+      <button type="submit" class="btn btn-primary en-only">Create account and continue</button>
+      <p class="note th-only">มีบัญชีอยู่แล้ว? <a href="login.html" style="color:var(--teal);font-weight:800;">เข้าสู่ระบบ</a></p>
+      <p class="note en-only">Already have an account? <a href="login.html" style="color:var(--teal);font-weight:800;">Log in</a></p>
+    </div>
+  </div>
+
+</form>
+
+</div>
+
+<script>
+  // Language switch
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang');
+      document.body.classList.toggle('en', lang === 'en');
+      document.body.classList.toggle('th', lang === 'th');
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  // Enforce max 3 focus topics
+  var topicChecks = document.querySelectorAll('[name=focus_topics]');
+  topicChecks.forEach(function(c){
+    c.addEventListener('change', function(){
+      var checked = document.querySelectorAll('[name=focus_topics]:checked');
+      if (checked.length > 3){
+        c.checked = false;
+        alert(document.body.classList.contains('en')
+          ? 'Please pick up to 3 topics (you can always add more later).'
+          : 'เลือกได้สูงสุด 3 หัวข้อ (เพิ่มได้ภายหลัง)');
+      }
+    });
+  });
+
+  // Submit
+  var form = document.getElementById('signup-form');
+  var success = document.getElementById('success');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var en = document.body.classList.contains('en');
+    var pw = form.querySelector('[name=password]').value;
+    var pw2 = form.querySelector('[name=password_confirm]').value;
+    if (pw !== pw2){ alert(en ? 'Passwords do not match.' : 'รหัสผ่านไม่ตรงกัน'); return; }
+    if (!document.querySelector('[name=role_type]:checked')){
+      alert(en ? 'Please pick your role.' : 'กรุณาเลือกตำแหน่งของคุณในวงการทันตกรรม'); return;
+    }
+    var focus = Array.from(document.querySelectorAll('[name=focus_topics]:checked')).map(function(c){return c.value;});
+    if (focus.length < 1){
+      alert(en ? 'Please pick at least one focus topic.' : 'กรุณาเลือกหัวข้อที่สนใจอย่างน้อย 1 หัวข้อ'); return;
+    }
+
+    // Build user record
+    var data = {};
+    new FormData(form).forEach(function(v,k){
+      if (k === 'password' || k === 'password_confirm') return;
+      if (k === 'focus_topics') return;
+      if (data[k]){ data[k] = [].concat(data[k], v); } else { data[k] = v; }
+    });
+    data.focus_topics = focus;
+    data.role = 'client';
+    data.status = 'active';
+    data.created_at = new Date().toISOString();
+
+    try {
+      var users = JSON.parse(localStorage.getItem('valixon_consult_users') || '{}');
+      var email = (data.email || '').toLowerCase();
+      if (users[email]){
+        alert(en ? 'An account with this email already exists. Try logging in.' : 'มีบัญชีนี้แล้วในระบบ กรุณาเข้าสู่ระบบ');
+        window.location.href = 'login.html';
+        return;
+      }
+      users[email] = Object.assign({}, data, { password: pw });
+      localStorage.setItem('valixon_consult_users', JSON.stringify(users));
+      // Log them in
+      localStorage.setItem('valixon_consult_session', JSON.stringify({ email: email, role: 'client', name: (data.first_name + ' ' + data.last_name).trim() }));
+    } catch(e){}
+
+    form.style.display = 'none';
+    success.classList.add('show');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    // Auto-redirect to dashboard after short pause so success flashes
+    setTimeout(function(){ window.location.href = 'dashboard.html'; }, 2200);
+  });
+</script>
+</body>
+</html>

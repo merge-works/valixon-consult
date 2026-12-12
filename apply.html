@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valixon Consult · สมัครเป็นที่ปรึกษา</title>
+<meta name="description" content="สมัครเป็นที่ปรึกษาบน Valixon Consult รับ 70% ของค่าปรึกษาทุกครั้ง กำหนดเวลาเอง ไม่มีค่าสมาชิก" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C2943'/%3E%3Cpath d='M20 18h7l5 16 5-16h7L34 46h-4z' fill='%238F1D3D'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0C2943;--navy-2:#071E35;--teal:#8F1D3D;--teal-dark:#74162F;--mint:#FBEBEF;
+    --bg:#F6F9FB;--ink:#102A43;--muted:#5A6B7B;--line:#E4EBF1;--white:#ffffff;
+    --accent-hi:#A92B4C;--success:#0C6B4F;--success-bg:#E6F4EF;
+    --radius:14px;--shadow:0 18px 45px -20px rgba(14,42,71,.35);--shadow-sm:0 8px 24px -12px rgba(14,42,71,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Noto Sans Thai','Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;}
+  body.en{font-family:'Inter',sans-serif;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px;}
+  body.th .en-only{display:none !important;}
+  body.en .th-only{display:none !important;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,249,251,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1140px;margin:0 auto;gap:18px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--navy);}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo-sub{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-left:2px;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--white);}
+  .lang-btn{border:none;background:none;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;}
+  .lang-btn.active{background:var(--navy);color:#fff;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:13px 24px;border-radius:999px;border:none;transition:transform .12s,box-shadow .15s;text-decoration:none;}
+  .btn-primary{background:linear-gradient(135deg,#74162F 0%,#A92B4C 100%);color:#fff;box-shadow:0 10px 24px -10px rgba(143,29,61,.7);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(143,29,61,.85);}
+  .btn-light{background:#fff;color:var(--navy);border:1px solid var(--line);}
+  .btn-nav{padding:10px 20px;font-size:14px;}
+
+  /* HEADER */
+  .form-head{padding:48px 0 32px;}
+  .back-link{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:700;font-size:14px;margin-bottom:22px;}
+  .back-link:hover{color:var(--teal-dark);}
+  .form-head h1{font-size:34px;font-weight:900;color:var(--navy);letter-spacing:-.4px;margin-bottom:12px;line-height:1.35;}
+  body.en .form-head h1{font-size:40px;letter-spacing:-1px;line-height:1.15;}
+  .form-head p{font-size:16.5px;color:var(--muted);max-width:600px;}
+  .deal-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+  .deal-chip{background:var(--mint);color:var(--teal-dark);font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;}
+
+  /* 3-STEP STRIP */
+  .steps-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;padding:22px;background:#F9FBFD;border:1.5px solid var(--line);border-radius:16px;}
+  .steps-head{grid-column:1/-1;font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.3px;margin-bottom:-2px;}
+  .steps-head .hl{color:var(--teal);}
+  .step-item{display:flex;gap:12px;align-items:flex-start;}
+  .step-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;}
+  .step-body{flex:1;}
+  .step-title{font-size:14px;font-weight:800;color:var(--navy);line-height:1.4;}
+  .step-sub{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px;}
+  @media (max-width:980px){
+    .steps-strip{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .steps-strip{grid-template-columns:1fr;}
+  }
+
+  /* FORM */
+  .form-card{background:#fff;border-radius:22px;padding:40px;margin-bottom:60px;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
+  .form-section{padding:26px 0;border-top:1px solid var(--line);}
+  .form-section:first-of-type{border-top:none;padding-top:0;}
+  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .section-num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;}
+  .section-title{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.2px;}
+  .section-desc{font-size:14px;color:var(--muted);margin-left:42px;margin-top:-16px;margin-bottom:18px;line-height:1.7;}
+
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  .row-full{grid-template-columns:1fr;}
+  .field{display:flex;flex-direction:column;gap:7px;}
+  .field label{font-size:14px;font-weight:700;color:var(--navy);}
+  .field .req{color:var(--teal);margin-left:3px;}
+  .field .hint{font-size:12.5px;color:var(--muted);font-weight:500;}
+  input[type="text"],input[type="email"],input[type="tel"],input[type="password"],input[type="number"],input[type="url"],textarea,select{
+    width:100%;padding:12px 14px;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#F9FBFD;border:1.5px solid var(--line);border-radius:12px;transition:.15s;
+  }
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(143,29,61,.1);}
+  textarea{resize:vertical;min-height:110px;font-family:inherit;line-height:1.7;}
+  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235A6B7B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer;}
+
+  /* EXPERTISE CHECKS */
+  .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .check-item{position:relative;}
+  .check-item input{position:absolute;opacity:0;pointer-events:none;}
+  .check-item label{display:flex;gap:11px;align-items:flex-start;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#F9FBFD;transition:.15s;font-size:14.5px;color:var(--ink);font-weight:600;line-height:1.5;}
+  .check-item label:hover{border-color:var(--teal);background:#fff;}
+  .check-item input:checked + label{border-color:var(--teal);background:var(--mint);color:var(--teal-dark);font-weight:700;}
+  .check-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--line);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;background:#fff;}
+  .check-item input:checked + label .check-box{border-color:var(--teal-dark);background:var(--teal-dark);}
+  .check-box svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;}
+  .check-item input:checked + label .check-box svg{opacity:1;}
+
+  /* AVAILABILITY PILLS */
+  .avail-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:16px;}
+  .avail-day{position:relative;}
+  .avail-day input{position:absolute;opacity:0;pointer-events:none;}
+  .avail-day label{display:block;text-align:center;padding:12px 6px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:#F9FBFD;transition:.15s;font-weight:800;font-size:13px;color:var(--muted);}
+  .avail-day label:hover{border-color:var(--teal);color:var(--navy);}
+  .avail-day input:checked + label{border-color:var(--teal);background:var(--mint);color:var(--teal-dark);}
+
+  /* AGREE */
+  .agree-block{background:#F9FBFD;border:1.5px solid var(--line);border-radius:14px;padding:22px;margin-top:10px;}
+  .agree-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+  .agree-item:last-child{margin-bottom:0;}
+  .agree-item input[type="checkbox"]{width:20px;height:20px;accent-color:var(--teal-dark);flex-shrink:0;margin-top:3px;cursor:pointer;}
+  .agree-item label{font-size:14px;color:var(--ink);line-height:1.7;font-weight:500;cursor:pointer;}
+  .agree-item label b{color:var(--navy);font-weight:800;}
+
+  /* CONSENT BOX (final confirmation) */
+  .consent-box{background:var(--mint);border:1.5px solid var(--teal);border-radius:14px;padding:20px 22px;margin-top:18px;}
+  .consent-item{display:flex;gap:12px;align-items:flex-start;}
+  .consent-item input[type="checkbox"]{width:20px;height:20px;accent-color:var(--teal-dark);flex-shrink:0;margin-top:3px;cursor:pointer;}
+  .consent-item label{font-size:14px;color:var(--navy);line-height:1.7;font-weight:600;cursor:pointer;}
+  .consent-item label b{color:var(--teal-dark);font-weight:900;}
+  .consent-item label .req{color:var(--teal-dark);margin-left:3px;}
+
+  /* SUBMIT */
+  .submit-row{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap;}
+  .submit-row .note{font-size:13.5px;color:var(--muted);flex:1;min-width:220px;}
+
+  /* SUCCESS SCREEN */
+  .success{display:none;background:#fff;border-radius:22px;padding:56px 40px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--line);margin-bottom:60px;}
+  .success.show{display:block;}
+  .success-ic{width:80px;height:80px;border-radius:50%;background:var(--success-bg);color:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
+  .success-ic svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .success h2{font-size:28px;color:var(--navy);font-weight:900;letter-spacing:-.4px;margin-bottom:12px;}
+  .success p{font-size:16px;color:var(--muted);max-width:520px;margin:0 auto 10px;line-height:1.8;}
+  .success-next{margin-top:30px;background:var(--mint);border-radius:14px;padding:20px 24px;text-align:left;max-width:520px;margin-left:auto;margin-right:auto;}
+  .success-next h4{color:var(--teal-dark);font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+  .success-next ol{list-style:none;padding:0;counter-reset:n;}
+  .success-next ol li{counter-increment:n;padding-left:34px;position:relative;font-size:14.5px;color:var(--ink);margin-bottom:10px;line-height:1.7;}
+  .success-next ol li::before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--teal-dark);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+
+  @media (max-width:720px){
+    .row{grid-template-columns:1fr;}
+    .check-grid{grid-template-columns:1fr;}
+    .avail-grid{grid-template-columns:repeat(4,1fr);}
+    .form-card{padding:24px 20px;}
+    .section-desc{margin-left:0;}
+    .form-head h1{font-size:28px;}
+    body.en .form-head h1{font-size:32px;}
+  }
+</style>
+</head>
+<body class="th">
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><img src="assets/logo.jpg" alt="Valixon" onerror="this.style.display='none';" /></span>
+      <span>Valixon</span>
+      <span class="logo-sub th-only">คอนซัลท์</span>
+      <span class="logo-sub en-only">Consult</span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="th">TH</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="login.html" class="btn btn-light btn-nav th-only">มีบัญชีแล้ว เข้าสู่ระบบ</a>
+      <a href="login.html" class="btn btn-light btn-nav en-only">Already an advisor? Log in</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<section class="form-head">
+  <a href="index.html" class="back-link">
+    <span>←</span>
+    <span class="th-only">กลับหน้าหลัก</span>
+    <span class="en-only">Back to home</span>
+  </a>
+  <h1>
+    <span class="th-only">สมัครเป็นที่ปรึกษาบน Valixon Consult</span>
+    <span class="en-only">Apply to advise on Valixon Consult</span>
+  </h1>
+  <div class="deal-strip">
+    <span class="deal-chip th-only">เริ่มต้นจาก 900 บาท / 30 นาที</span>
+    <span class="deal-chip en-only">Starting at THB 900 / 30 min</span>
+    <span class="deal-chip th-only">คุณได้ 70% · 630 บาท (ก่อน VAT)</span>
+    <span class="deal-chip en-only">You keep 70% · THB 630 before VAT</span>
+    <span class="deal-chip th-only">ไม่มีค่าสมาชิก</span>
+    <span class="deal-chip en-only">No membership fee</span>
+  </div>
+
+  <div class="steps-strip">
+    <div class="steps-head">
+      <span class="th-only">สมัครได้ใน <span class="hl">4 ขั้นตอนง่าย ๆ</span></span>
+      <span class="en-only">Get started in <span class="hl">4 easy steps</span></span>
+    </div>
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title th-only">กรอกฟอร์ม</div>
+        <div class="step-title en-only">Fill out the form</div>
+        <div class="step-sub th-only">ใช้เวลาประมาณ 10 นาที</div>
+        <div class="step-sub en-only">Takes about 10 minutes</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title th-only">รอลิงก์ติดต่อกลับจาก Valixon</div>
+        <div class="step-title en-only">Wait for the contact link from Valixon</div>
+        <div class="step-sub th-only">ภายใน 2 วันทำการ ส่งเข้าอีเมลและ Line</div>
+        <div class="step-sub en-only">Within 2 business days, via email and Line</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title th-only">สัมภาษณ์กับทีม Valixon</div>
+        <div class="step-title en-only">Interview with the Valixon team</div>
+        <div class="step-sub th-only">15 นาที 1 ต่อ 1 ผ่าน Zoom ทำความรู้จักและคุยแนวทาง</div>
+        <div class="step-sub en-only">15 min 1 on 1 on Zoom — introductions and approach</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title th-only">เซ็นสัญญาและเปิดใช้งานโปรไฟล์</div>
+        <div class="step-title en-only">Sign contract and go live</div>
+        <div class="step-sub th-only">หลังจากเซ็นสัญญา<br>profile เปิดให้ลูกค้าจองทันที</div>
+        <div class="step-sub en-only">Once signed,<br>your profile opens for client bookings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS SCREEN -->
+<section class="success" id="success">
+  <div class="success-ic">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  </div>
+  <h2>
+    <span class="th-only">ได้รับใบสมัครของคุณแล้ว</span>
+    <span class="en-only">Application received</span>
+  </h2>
+  <p>
+    <span class="th-only">ขอบคุณที่สนใจเป็นที่ปรึกษาบน Valixon Consult ทีมของเราจะตรวจสอบข้อมูลและติดต่อคุณกลับภายใน 2 วันทำการที่อีเมลและเบอร์โทรที่คุณระบุไว้</span>
+    <span class="en-only">Thanks for applying to advise on Valixon Consult. Our team will review your information and reach out within 2 business days at the email and phone you provided.</span>
+  </p>
+  <div class="success-next">
+    <h4 class="th-only">ขั้นตอนต่อไป</h4>
+    <h4 class="en-only">What happens next</h4>
+    <ol>
+      <li class="th-only">ทีม Valixon ตรวจสอบประวัติและใบประกอบวิชาชีพ ใช้เวลาประมาณ 1 วันทำการ</li>
+      <li class="en-only">Valixon verifies your background and professional license. About 1 business day.</li>
+      <li class="th-only">สัมภาษณ์ 15 นาที 1 ต่อ 1 กับทีม เพื่อยืนยันประสบการณ์และทำความเข้าใจความเชี่ยวชาญของคุณ</li>
+      <li class="en-only">15 minute 1 on 1 interview with the team to confirm your experience and specialty focus.</li>
+      <li class="th-only">เปิดโปรไฟล์ของคุณพร้อม Google Calendar ที่เชื่อมกับระบบจอง รับลูกค้าได้ทันที</li>
+      <li class="en-only">Your profile goes live with Google Calendar synced. Start accepting clients the same day.</li>
+    </ol>
+  </div>
+  <div style="margin-top:36px;">
+    <a href="index.html" class="btn btn-light th-only">กลับหน้าหลัก</a>
+    <a href="index.html" class="btn btn-light en-only">Back to home</a>
+  </div>
+</section>
+
+<!-- FORM -->
+<form class="form-card" id="apply-form" novalidate>
+
+  <!-- 1. CONTACT -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div class="section-title th-only">ข้อมูลติดต่อ</div>
+      <div class="section-title en-only">Contact information</div>
+    </div>
+    <p class="section-desc th-only">ข้อมูลนี้ใช้ติดต่อกลับและเข้าสู่ระบบ ไม่เปิดเผยต่อลูกค้าจนกว่าคุณจะเริ่มคุย</p>
+    <p class="section-desc en-only">We use this to reach you and sign you in. Not shown to clients until a booking starts.</p>
+
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ชื่อ จริง <span class="req">*</span></label>
+        <label class="en-only">First name <span class="req">*</span></label>
+        <input type="text" name="first_name" required />
+      </div>
+      <div class="field">
+        <label class="th-only">นามสกุล <span class="req">*</span></label>
+        <label class="en-only">Last name <span class="req">*</span></label>
+        <input type="text" name="last_name" required />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">คำนำหน้า / วุฒิ <span class="req">*</span></label>
+        <label class="en-only">Title / credential <span class="req">*</span></label>
+        <select name="title" required>
+          <option value="">—</option>
+          <option value="dds">ทพ. / ทพญ. (Dentist, DDS)</option>
+          <option value="dds-specialist">ทันตแพทย์เฉพาะทาง (Specialist)</option>
+          <option value="md">นพ. / พญ. (Physician, MD)</option>
+          <option value="cpa">ผู้สอบบัญชี / CPA</option>
+          <option value="lawyer">ทนายความ / ที่ปรึกษากฎหมาย</option>
+          <option value="marketing">นักการตลาด / Growth</option>
+          <option value="finance">ที่ปรึกษาการเงิน</option>
+          <option value="hr">HR / ผู้บริหารคน</option>
+          <option value="other">อื่น ๆ (ระบุใน Bio)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="th-only">เพศ (ไม่บังคับ)</label>
+        <label class="en-only">Gender (optional)</label>
+        <select name="gender">
+          <option value="">—</option>
+          <option value="f">หญิง / Female</option>
+          <option value="m">ชาย / Male</option>
+          <option value="nb">ไม่ระบุ / Prefer not to say</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">เลขที่ใบประกอบวิชาชีพ</label>
+        <label class="en-only">Professional license no.</label>
+        <input type="text" name="dental_license" placeholder="เช่น ท. 12345 หรือ ว. 12345" />
+      </div>
+      <div class="field">
+        <label class="th-only">ปีที่ขึ้นทะเบียน</label>
+        <label class="en-only">Year licensed</label>
+        <input type="text" name="license_year" placeholder="2558" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">อีเมล <span class="req">*</span></label>
+        <label class="en-only">Email <span class="req">*</span></label>
+        <input type="email" name="email" required />
+      </div>
+      <div class="field">
+        <label class="th-only">เบอร์โทรศัพท์ <span class="req">*</span></label>
+        <label class="en-only">Mobile phone <span class="req">*</span></label>
+        <input type="tel" name="phone" required placeholder="08x-xxx-xxxx" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">Line ID <span class="req">*</span></label>
+        <label class="en-only">Line ID <span class="req">*</span></label>
+        <input type="text" name="line_id" required />
+        <span class="hint th-only">ใช้ยืนยันการจองกับลูกค้า</span>
+        <span class="hint en-only">Used to confirm bookings with clients</span>
+      </div>
+      <div class="field">
+        <label class="th-only">จังหวัดที่อาศัยอยู่ปัจจุบัน</label>
+        <label class="en-only">Current province of residence</label>
+        <input type="text" name="province" placeholder="กรุงเทพมหานคร" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ตั้งรหัสผ่าน <span class="req">*</span></label>
+        <label class="en-only">Create a password <span class="req">*</span></label>
+        <input type="password" name="password" required minlength="8" autocomplete="new-password" />
+        <span class="hint th-only">อย่างน้อย 8 ตัวอักษร</span>
+        <span class="hint en-only">At least 8 characters</span>
+      </div>
+      <div class="field">
+        <label class="th-only">ยืนยันรหัสผ่าน <span class="req">*</span></label>
+        <label class="en-only">Confirm password <span class="req">*</span></label>
+        <input type="password" name="password_confirm" required minlength="8" autocomplete="new-password" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. EXPERIENCE -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div class="section-title th-only">ประสบการณ์ในวงการทันตกรรม</div>
+      <div class="section-title en-only">Experience in the dental industry</div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ตำแหน่ง / บทบาทปัจจุบัน <span class="req">*</span></label>
+        <label class="en-only">Current role <span class="req">*</span></label>
+        <input type="text" name="current_role" required placeholder="เจ้าของคลินิกทันตกรรม ABC" />
+      </div>
+      <div class="field">
+        <label class="th-only">ปีประสบการณ์รวมในวงการทันตกรรม <span class="req">*</span></label>
+        <label class="en-only">Total years in the dental industry <span class="req">*</span></label>
+        <input type="number" name="years_experience" required min="0" max="60" placeholder="10" />
+        <span class="hint th-only">อย่างน้อย 5 ปี</span>
+        <span class="hint en-only">Minimum 5 years</span>
+      </div>
+    </div>
+    <div class="row row-full">
+      <div class="field">
+        <label class="th-only">เล่าประสบการณ์แบบสรุป <span class="req">*</span></label>
+        <label class="en-only">Short background <span class="req">*</span></label>
+        <textarea name="bio" required placeholder="เช่น เปิดคลินิกแรกปี 2558 ขยายเป็น 3 สาขาในกรุงเทพและเชียงใหม่ ปัจจุบันบริหารทีมหมอ 12 คนและผู้ช่วย 18 คน รายได้รวมปีละ 60 ล้านบาท"></textarea>
+        <span class="hint th-only">150 ถึง 300 คำ ลูกค้าจะเห็นข้อความนี้บนโปรไฟล์ของคุณ</span>
+        <span class="hint en-only">150 to 300 words. Clients see this on your profile.</span>
+      </div>
+    </div>
+    <div class="row row-full">
+      <div class="field">
+        <label class="th-only">ผลงานสำคัญ 1 ถึง 3 ข้อ <span class="req">*</span></label>
+        <label class="en-only">1 to 3 notable wins <span class="req">*</span></label>
+        <textarea name="wins" required placeholder="เช่น ขยายจาก 1 สาขาเป็น 3 สาขาใน 4 ปี รายได้โต 8 เท่า / ซื้อคลินิกที่ขาดทุนกลับมา break-even ใน 11 เดือน / ช่วยเพื่อนหมอเปิดคลินิกแรกมากกว่า 20 ราย"></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ภาษาที่คุยได้</label>
+        <label class="en-only">Languages</label>
+        <select name="languages">
+          <option value="th">ไทย เท่านั้น</option>
+          <option value="th-en" selected>ไทย และ อังกฤษ</option>
+          <option value="en">อังกฤษ เท่านั้น</option>
+          <option value="th-en-cn">ไทย อังกฤษ จีน</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="th-only">LinkedIn / Facebook (ไม่บังคับ)</label>
+        <label class="en-only">LinkedIn / Facebook (optional)</label>
+        <input type="url" name="social_url" placeholder="https://linkedin.com/in/..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. EXPERTISE -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div class="section-title th-only">หัวข้อที่คุณให้คำปรึกษาได้</div>
+      <div class="section-title en-only">Topics you can advise on</div>
+    </div>
+    <p class="section-desc th-only">เลือกได้มากกว่า 1 เลือกเฉพาะที่คุณเคยทำจริง ไม่ใช่แค่สนใจ</p>
+    <p class="section-desc en-only">Pick more than one. Only pick topics you've actually operated in, not just topics you're curious about.</p>
+
+    <div class="check-grid">
+      <div class="check-item"><input type="checkbox" id="ex1" name="expertise" value="new_clinic" /><label for="ex1"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เปิดคลินิกแรก (ทุน จดทะเบียน อย. ทำเล)</span><span class="en-only">Opening your first clinic (capital, licensing, FDA, location)</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex2" name="expertise" value="partner_conflict" /><label for="ex2"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">หุ้นส่วนและสัญญาผู้ถือหุ้น</span><span class="en-only">Partners and shareholder agreements</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex3" name="expertise" value="marketing" /><label for="ex3"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">การตลาดและคนไข้ใหม่</span><span class="en-only">Marketing and new patient flow</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex4" name="expertise" value="team_hr" /><label for="ex4"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">บริหารทีมและ HR</span><span class="en-only">Team and HR management</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex5" name="expertise" value="finance_tax" /><label for="ex5"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">การเงินและภาษีคลินิก</span><span class="en-only">Clinic finance and tax</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex6" name="expertise" value="ma_exit" /><label for="ex6"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ซื้อ ขาย และวางแผนออกจากกิจการ</span><span class="en-only">Buying, selling, exit planning</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex8" name="expertise" value="tech_ai" /><label for="ex8"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เทคโนโลยีและ AI ในคลินิก</span><span class="en-only">Tech and AI in the clinic</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex9" name="expertise" value="patient_lawsuit" /><label for="ex9"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ด้านกฎหมายและการถูกคนไข้ฟ้องร้องคลินิก / สถานพยาบาล</span><span class="en-only">Legal matters and patient complaints / lawsuits</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex10" name="expertise" value="case_consult" /><label for="ex10"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ปรึกษา case และเทคนิคการปรึกษา</span><span class="en-only">Case consult and consulting techniques</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex11" name="expertise" value="burnout_wellbeing" /><label for="ex11"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เรื่องการ burnout ปรึกษาเกี่ยวกับ lifestyle หรือจิตวิทยาในการทำงาน</span><span class="en-only">Burnout, lifestyle and work psychology</span></span></label></div>
+    </div>
+
+    <div class="row row-full" style="margin-top:28px;">
+      <div class="field">
+        <label class="th-only">หัวข้อเฉพาะที่อยากเพิ่ม (ไม่บังคับ)</label>
+        <label class="en-only">Other specific topic (optional)</label>
+        <input type="text" name="other_expertise" placeholder="เช่น ทำคลินิกจัดฟันโดยเฉพาะ" />
+      </div>
+    </div>
+
+    <div class="row row-full" style="margin-top:20px;">
+      <div class="field">
+        <label class="th-only">ความเชี่ยวชาญเฉพาะทาง (ไม่บังคับ เลือกได้มากกว่า 1)</label>
+        <label class="en-only">Specialty certification (optional, select all that apply)</label>
+        <div class="check-grid">
+          <div class="check-item"><input type="checkbox" id="c1" name="certification" value="wutthi_bat" /><label for="c1"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">วุฒิบัตร</span><span class="en-only">Wutthi-bat (Board specialty certificate)</span></span></label></div>
+          <div class="check-item"><input type="checkbox" id="c2" name="certification" value="anumat_bat" /><label for="c2"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">อนุมัติบัตร</span><span class="en-only">Anumat-bat (Diploma of specialty board)</span></span></label></div>
+          <div class="check-item"><input type="checkbox" id="c3" name="certification" value="other" /><label for="c3"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">อื่น ๆ โปรดระบุ</span><span class="en-only">Other, please specify</span></span></label></div>
+        </div>
+        <input type="text" name="certification_other" placeholder="ระบุความเชี่ยวชาญเฉพาะทางอื่น ๆ" style="margin-top:12px;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. AVAILABILITY -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div class="section-title th-only">เวลาที่สะดวกให้คำปรึกษา</div>
+      <div class="section-title en-only">When you're available</div>
+    </div>
+    <p class="section-desc th-only">เลือกวันในสัปดาห์ที่สะดวก แล้วระบุช่วงเวลาข้างล่าง คุณปรับได้ตลอดบน Google Calendar หลังสมัคร</p>
+    <p class="section-desc en-only">Pick the weekdays you can take sessions, then describe your window below. Adjust anytime via Google Calendar after you're live.</p>
+
+    <div class="avail-grid">
+      <div class="avail-day"><input type="checkbox" id="d1" name="days" value="mon" /><label for="d1"><span class="th-only">จ</span><span class="en-only">MON</span></label></div>
+      <div class="avail-day"><input type="checkbox" id="d2" name="days" value="tue" /><label for="d2"><span class="th-only">อ</span><span class="en-only">TUE</span></label></div>
+      <div class="avail-day"><input type="checkbox" id="d3" name="days" value="wed" /><label for="d3"><span class="th-only">พ</span><span class="en-only">WED</span></label></div>
+      <div class="avail-day"><input type="checkbox" id="d4" name="days" value="thu" /><label for="d4"><span class="th-only">พฤ</span><span class="en-only">THU</span></label></div>
+      <div class="avail-day"><input type="checkbox" id="d5" name="days" value="fri" /><label for="d5"><span class="th-only">ศ</span><span class="en-only">FRI</span></label></div>
+      <div class="avail-day"><input type="checkbox" id="d6" name="days" value="sat" /><label for="d6"><span class="th-only">ส</span><span class="en-only">SAT</span></label></div>
+      <div class="avail-day"><input type="checkbox" id="d7" name="days" value="sun" /><label for="d7"><span class="th-only">อา</span><span class="en-only">SUN</span></label></div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ช่วงเวลาที่สะดวก</label>
+        <label class="en-only">Preferred time window</label>
+        <select name="time_window">
+          <option value="morning">เช้า 09:00 ถึง 12:00</option>
+          <option value="afternoon" selected>บ่าย 13:00 ถึง 17:00</option>
+          <option value="evening">เย็น 18:00 ถึง 21:00</option>
+          <option value="flexible">ยืดหยุ่น แจ้งก่อน 1 วัน</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="th-only">จำนวนครั้งต่อสัปดาห์ที่ตั้งใจรับ</label>
+        <label class="en-only">Sessions per week you'd like to take</label>
+        <select name="weekly_capacity">
+          <option value="1-2">1 ถึง 2 ครั้ง</option>
+          <option value="3-5" selected>3 ถึง 5 ครั้ง</option>
+          <option value="6-10">6 ถึง 10 ครั้ง</option>
+          <option value="10+">มากกว่า 10 ครั้ง</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ราคาที่คุณต้องการต่อ 30 นาที (บาท) <span class="req">*</span></label>
+        <label class="en-only">Your rate per 30 min session (THB) <span class="req">*</span></label>
+        <input type="number" name="rate_per_session" required min="500" max="10000" step="50" placeholder="900" />
+        <span class="hint th-only">ค่ามาตรฐานบนแพลตฟอร์มคือ 900 บาท คุณตั้งราคาตัวเองได้ Valixon รับ 30% ของทุกครั้ง คุณได้เต็ม 70% (ก่อน VAT)</span>
+        <span class="hint en-only">Standard rate on the platform is THB 900. You can set your own. Valixon takes 30%, you keep 70% of every session (before VAT).</span>
+      </div>
+      <div class="field">
+        <label class="th-only">รายได้ของคุณต่อครั้ง (ประมาณการ ก่อน VAT)</label>
+        <label class="en-only">Your earnings per session (estimated, before VAT)</label>
+        <input type="text" name="rate_preview" readonly value="630 บาท (ก่อน VAT)" style="background:var(--mint);color:var(--teal-dark);font-weight:800;" />
+        <span class="hint th-only">อัปเดตอัตโนมัติเมื่อคุณเปลี่ยนราคาด้านซ้าย (70% ของราคาที่ตั้ง ก่อน VAT)</span>
+        <span class="hint en-only">Auto-updates when you change the rate on the left (70% of your chosen rate, before VAT).</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PAYOUT -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">5</div>
+      <div class="section-title th-only">การรับเงิน</div>
+      <div class="section-title en-only">Payout</div>
+    </div>
+    <p class="section-desc th-only">เราโอนให้บัญชีของคุณทุกวันที่ 1 ของเดือน ค่าธรรมเนียมโอนรวมอยู่ในส่วนของ Valixon แล้ว คุณได้ 70% เต็มจากราคาที่ตั้งไว้ต่อครั้ง (ก่อน VAT)</p>
+    <p class="section-desc en-only">We transfer on the 1st of each month. Transfer fees are covered by Valixon. You receive 70% of your chosen rate per session, before VAT.</p>
+
+    <div class="row">
+      <div class="field">
+        <label class="th-only">ธนาคาร <span class="req">*</span></label>
+        <label class="en-only">Bank <span class="req">*</span></label>
+        <select name="bank" required>
+          <option value="">—</option>
+          <option>กสิกรไทย (KBank)</option>
+          <option>ไทยพาณิชย์ (SCB)</option>
+          <option>กรุงเทพ (BBL)</option>
+          <option>กรุงไทย (KTB)</option>
+          <option>กรุงศรีอยุธยา (BAY)</option>
+          <option>ทหารไทยธนชาต (TTB)</option>
+          <option>CIMB Thai</option>
+          <option>UOB</option>
+          <option>อื่น ๆ</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="th-only">ชื่อบัญชี (ตรงกับหน้าสมุด) <span class="req">*</span></label>
+        <label class="en-only">Account name (as on the book) <span class="req">*</span></label>
+        <input type="text" name="account_name" required />
+      </div>
+    </div>
+    <p class="section-desc" style="margin-top:4px;margin-left:0;">
+      <span class="th-only"><b>เลขบัญชี</b> จะรับผ่านช่องทางปลอดภัยหลังการสัมภาษณ์ อย่าใส่ลงในฟอร์มนี้</span>
+      <span class="en-only"><b>Account number</b> is collected on a secure channel after your interview. Please do not enter it here.</span>
+    </p>
+  </div>
+
+  <!-- 6. HOW DID YOU HEAR ABOUT US -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">6</div>
+      <div class="section-title th-only">คุณรู้จัก Valixon จากที่ไหน</div>
+      <div class="section-title en-only">How did you hear about us?</div>
+    </div>
+    <p class="section-desc th-only">เลือก 1 ข้อที่ตรงที่สุด</p>
+    <p class="section-desc en-only">Pick the one that fits best.</p>
+
+    <div class="check-grid" id="heard-grid">
+      <div class="check-item"><input type="radio" id="h1" name="heard_from" value="social_media" /><label for="h1"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">โซเชียลมีเดีย (Facebook, Instagram, TikTok, LinkedIn)</span><span class="en-only">Social media (Facebook, Instagram, TikTok, LinkedIn)</span></span></label></div>
+      <div class="check-item"><input type="radio" id="h2" name="heard_from" value="line" /><label for="h2"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">Line หรือกลุ่ม Line</span><span class="en-only">Line or a Line group</span></span></label></div>
+      <div class="check-item"><input type="radio" id="h3" name="heard_from" value="website" /><label for="h3"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เว็บไซต์ Valixon</span><span class="en-only">Valixon website</span></span></label></div>
+      <div class="check-item"><input type="radio" id="h4" name="heard_from" value="search" /><label for="h4"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ค้นหาใน Google</span><span class="en-only">Google search</span></span></label></div>
+      <div class="check-item"><input type="radio" id="h5" name="heard_from" value="event" /><label for="h5"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">งานสัมมนาหรืออีเวนต์</span><span class="en-only">Event or seminar</span></span></label></div>
+      <div class="check-item"><input type="radio" id="h6" name="heard_from" value="referral" /><label for="h6"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">มีคนแนะนำมา</span><span class="en-only">I was referred by someone</span></span></label></div>
+      <div class="check-item"><input type="radio" id="h7" name="heard_from" value="other" /><label for="h7"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">อื่น ๆ</span><span class="en-only">Other</span></span></label></div>
+    </div>
+
+    <div class="field" id="referral-field" style="display:none;margin-top:18px;">
+      <label class="th-only">ชื่อคนที่แนะนำคุณมา <span class="req">*</span></label>
+      <label class="en-only">Who referred you? <span class="req">*</span></label>
+      <input type="text" name="referred_by" maxlength="120" placeholder="ชื่อ นามสกุล / Full name" />
+      <span class="hint th-only">ใส่ชื่อจริงและนามสกุลของคนที่แนะนำ</span>
+      <span class="hint en-only">Their first and last name.</span>
+    </div>
+
+    <div class="field" id="heard-other-field" style="display:none;margin-top:18px;">
+      <label class="th-only">โปรดระบุ</label>
+      <label class="en-only">Please specify</label>
+      <input type="text" name="heard_from_other" maxlength="200" />
+    </div>
+  </div>
+
+  <!-- 7. AGREE -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">7</div>
+      <div class="section-title th-only">ยืนยันและยอมรับเงื่อนไข</div>
+      <div class="section-title en-only">Confirmation</div>
+    </div>
+
+    <div class="agree-block">
+      <div class="agree-item">
+        <input type="checkbox" id="a1" name="agree1" required />
+        <label for="a1">
+          <span class="th-only">ข้าพเจ้ายืนยันว่า<b> ข้อมูลทั้งหมดถูกต้องและเป็นความจริง</b> และยอมรับการตรวจสอบประวัติและใบประกอบวิชาชีพโดยทีม Valixon</span>
+          <span class="en-only">I confirm all information is <b>accurate and true</b>, and I accept background and license verification by the Valixon team.</span>
+        </label>
+      </div>
+      <div class="agree-item">
+        <input type="checkbox" id="a2" name="agree2" required />
+        <label for="a2">
+          <span class="th-only">ข้าพเจ้ายอมรับ<b> ส่วนแบ่งรายได้ 70% ต่อการปรึกษา</b> ที่ 630 บาท (ก่อน VAT) ต่อครั้งละ 30 นาที และ Valixon รับ 30% สำหรับค่าดำเนินการแพลตฟอร์ม</span>
+          <span class="en-only">I accept the <b>70% revenue share</b> of THB 630 before VAT per 30 minute session. Valixon retains 30% for platform operations.</span>
+        </label>
+      </div>
+      <div class="agree-item">
+        <input type="checkbox" id="a3" name="agree3" required />
+        <label for="a3">
+          <span class="th-only">ข้าพเจ้ายอมรับว่า<b> ข้อมูลของลูกค้าที่ปรึกษาเป็นความลับ</b> จะไม่นำไปเปิดเผยหรือนำไปใช้เพื่อประโยชน์ส่วนตัวนอกการให้คำปรึกษา</span>
+          <span class="en-only">I will treat all client information as <b>confidential</b> and will not disclose or use it outside the scope of the consultation.</span>
+        </label>
+      </div>
+      <div class="agree-item">
+        <input type="checkbox" id="a4" name="agree4" />
+        <label for="a4">
+          <span class="th-only">ข้าพเจ้ายินดีให้ Valixon ใช้ชื่อและโปรไฟล์ของข้าพเจ้าในการโฆษณาบนแพลตฟอร์มและสื่อออนไลน์ (ไม่บังคับ แต่ช่วยเพิ่มการจอง)</span>
+          <span class="en-only">I agree that Valixon may feature my name and profile in marketing on the platform and online. Optional, but boosts bookings.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="consent-box">
+      <div class="consent-item">
+        <input type="checkbox" id="consent-truth" name="consent_truth" required />
+        <label for="consent-truth">
+          <span class="th-only"><b>ขอยืนยันว่าข้อมูลทั้งหมดที่กรอกเป็นความจริง</b> และยินยอมให้ Valixon ใช้ข้อมูลนี้ในการตรวจสอบและทำสัญญา (ถือเป็น Consent Form) <span class="req">*</span></span>
+          <span class="en-only"><b>I confirm that all information provided is true</b> and consent to Valixon using it for verification and contract purposes. This counts as the Consent Form. <span class="req">*</span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn btn-primary th-only">ส่งใบสมัคร</button>
+      <button type="submit" class="btn btn-primary en-only">Submit application</button>
+      <p class="note th-only">กด "ส่งใบสมัคร" หมายถึงคุณยอมรับ<a href="#" style="color:var(--teal);text-decoration:underline;">เงื่อนไขการใช้งาน</a>และ<a href="#" style="color:var(--teal);text-decoration:underline;">นโยบายความเป็นส่วนตัว PDPA</a></p>
+      <p class="note en-only">Submitting means you accept the <a href="#" style="color:var(--teal);text-decoration:underline;">Terms of Service</a> and <a href="#" style="color:var(--teal);text-decoration:underline;">PDPA Privacy Policy</a>.</p>
+    </div>
+  </div>
+
+</form>
+
+</div>
+
+<script>
+  // Language switch
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang');
+      document.body.classList.toggle('en', lang === 'en');
+      document.body.classList.toggle('th', lang === 'th');
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  var LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxA1AGyxjFG1UAHV4jww7aLJXTZLTHllY55uUN9Epf-xLeznVvss5hK0tTxs_2lQ0qW/exec';
+
+  // Form submit
+  var form = document.getElementById('apply-form');
+  var success = document.getElementById('success');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    // Basic password match
+    var pw = form.querySelector('[name=password]').value;
+    var pw2 = form.querySelector('[name=password_confirm]').value;
+    if (pw !== pw2){
+      alert(document.body.classList.contains('en')
+        ? 'Passwords do not match.'
+        : 'รหัสผ่านไม่ตรงกัน');
+      return;
+    }
+    // At least one expertise
+    var checked = form.querySelectorAll('[name=expertise]:checked').length;
+    if (checked < 1){
+      alert(document.body.classList.contains('en')
+        ? 'Please pick at least one topic you can advise on.'
+        : 'กรุณาเลือกหัวข้อที่ปรึกษาได้อย่างน้อย 1 หัวข้อ');
+      return;
+    }
+    // How did you hear about us
+    var heard = form.querySelector('[name=heard_from]:checked');
+    if (!heard){
+      alert(document.body.classList.contains('en')
+        ? 'Please tell us how you heard about Valixon.'
+        : 'กรุณาเลือกว่าคุณรู้จัก Valixon จากที่ไหน');
+      return;
+    }
+    var refInput = form.querySelector('[name=referred_by]');
+    if (heard.value === 'referral' && !refInput.value.trim()){
+      alert(document.body.classList.contains('en')
+        ? 'Please enter the name of the person who referred you.'
+        : 'กรุณาใส่ชื่อคนที่แนะนำคุณมา');
+      refInput.focus();
+      return;
+    }
+    // Build advisor record
+    var data = {};
+    new FormData(form).forEach(function(v,k){
+      if (k === 'password' || k === 'password_confirm') return;
+      if (k === 'expertise'){
+        data.expertise = data.expertise || [];
+        data.expertise.push(v);
+        return;
+      }
+      if (k === 'days'){
+        data.days = data.days || [];
+        data.days.push(v);
+        return;
+      }
+      if (data[k]){ data[k] = [].concat(data[k], v); } else { data[k] = v; }
+    });
+    if (data.heard_from !== 'referral') delete data.referred_by;
+    if (data.heard_from !== 'other') delete data.heard_from_other;
+    data.role = 'advisor';
+    data.status = 'pending';
+    data.advisor_id = 'adv_' + Date.now().toString(36);
+    data.created_at = new Date().toISOString();
+
+    // Send to the Valixon intake sheet (passwords are never included; no bank account numbers are collected)
+    try {
+      var payload = Object.assign({}, data, {
+        source: 'consult-advisor',
+        name: ((data.first_name || '') + ' ' + (data.last_name || '')).trim(),
+        lang: document.body.classList.contains('en') ? 'en' : 'th'
+      });
+      fetch(LEADS_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) }).catch(function(){});
+    } catch(err){}
+
+    try {
+      var users = JSON.parse(localStorage.getItem('valixon_consult_users') || '{}');
+      var email = (data.email || '').toLowerCase();
+      if (users[email]){
+        alert(document.body.classList.contains('en') ? 'An account with this email already exists. Try logging in.' : 'มีบัญชีนี้แล้วในระบบ กรุณาเข้าสู่ระบบ');
+        window.location.href = 'login.html';
+        return;
+      }
+      users[email] = Object.assign({}, data, { password: pw });
+      localStorage.setItem('valixon_consult_users', JSON.stringify(users));
+      // Also keep an applications log
+      var apps = JSON.parse(localStorage.getItem('valixon_consult_applications') || '[]');
+      apps.push(data);
+      localStorage.setItem('valixon_consult_applications', JSON.stringify(apps));
+      // Auto-login
+      localStorage.setItem('valixon_consult_session', JSON.stringify({ email: email, role: 'advisor', name: (data.first_name + ' ' + data.last_name).trim() }));
+    } catch(e){}
+
+    form.style.display = 'none';
+    success.classList.add('show');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    // Redirect to dashboard after a short pause so success flashes
+    setTimeout(function(){ window.location.href = 'dashboard.html'; }, 2200);
+  });
+
+  // Show referral name / "other" field for the chosen source
+  var refField = document.getElementById('referral-field');
+  var otherField = document.getElementById('heard-other-field');
+  document.querySelectorAll('[name=heard_from]').forEach(function(r){
+    r.addEventListener('change', function(){
+      refField.style.display = r.value === 'referral' ? '' : 'none';
+      otherField.style.display = r.value === 'other' ? '' : 'none';
+      if (r.value === 'referral') refField.querySelector('input').focus();
+    });
+  });
+
+  // Live 70% rate preview
+  var rateInput = document.querySelector('input[name="rate_per_session"]');
+  var ratePreview = document.querySelector('input[name="rate_preview"]');
+  if (rateInput && ratePreview){
+    function updatePreview(){
+      var v = parseInt(rateInput.value, 10);
+      if (isNaN(v) || v <= 0){ ratePreview.value = '—'; return; }
+      ratePreview.value = Math.round(v * 0.7).toLocaleString() + ' บาท (ก่อน VAT)';
+    }
+    rateInput.addEventListener('input', updatePreview);
+    updatePreview();
+  }
+</script>
+</body>
+</html>

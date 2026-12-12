@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valixon Consult · เข้าสู่ระบบ</title>
+<meta name="description" content="เข้าสู่ระบบ Valixon Consult สำหรับที่ปรึกษาและลูกค้า" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C2943'/%3E%3Cpath d='M20 18h7l5 16 5-16h7L34 46h-4z' fill='%238F1D3D'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0C2943;--navy-2:#071E35;--teal:#8F1D3D;--teal-dark:#74162F;--mint:#FBEBEF;
+    --bg:#F6F9FB;--ink:#102A43;--muted:#5A6B7B;--line:#E4EBF1;--white:#ffffff;
+    --accent-hi:#A92B4C;
+    --radius:16px;--shadow:0 30px 60px -28px rgba(14,42,71,.4);--shadow-sm:0 8px 24px -12px rgba(14,42,71,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Noto Sans Thai','Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;}
+  body.en{font-family:'Inter',sans-serif;line-height:1.55;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  body.th .en-only{display:none !important;}
+  body.en .th-only{display:none !important;}
+
+  /* SPLIT LAYOUT */
+  .page{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
+  .side-brand{background:radial-gradient(900px 500px at 25% 20%,rgba(169,43,76,.35),transparent),linear-gradient(170deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:52px 56px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+  .side-brand::after{content:"";position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(143,29,61,.25),transparent 70%);border-radius:50%;}
+  .brand-head{display:flex;align-items:center;gap:12px;}
+  .brand-logo{width:44px;height:44px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+  .brand-logo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .brand-name{font-weight:900;font-size:22px;color:#fff;letter-spacing:-.4px;}
+  .brand-sub{display:block;font-size:11px;color:#F0BFC9;letter-spacing:1.8px;font-weight:800;text-transform:uppercase;margin-top:2px;}
+
+  .pitch{position:relative;z-index:2;max-width:420px;}
+  .pitch .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(143,29,61,.22);border:1px solid rgba(169,43,76,.45);color:#F0BFC9;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:20px;}
+  .pitch h1{font-size:36px;line-height:1.3;font-weight:900;letter-spacing:-.4px;color:#fff;margin-bottom:18px;}
+  body.en .pitch h1{font-size:40px;line-height:1.12;letter-spacing:-1.2px;}
+  .pitch p{font-size:16px;color:#C4D2E0;margin-bottom:28px;line-height:1.8;}
+  .pitch-points{list-style:none;padding:0;}
+  .pitch-points li{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;color:#E8F0F9;font-size:14.5px;line-height:1.7;}
+  .pp-check{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+  .pp-check svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .pp-check.alt{background:rgba(255,255,255,.12);}
+
+  .brand-foot{position:relative;z-index:2;font-size:13px;color:#8FA4B8;}
+
+  /* RIGHT SIDE */
+  .side-form{padding:48px 56px;display:flex;flex-direction:column;justify-content:center;position:relative;}
+  .form-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;}
+  .back-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:14px;}
+  .back-link:hover{color:var(--navy);}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--white);}
+  .lang-btn{border:none;background:none;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;}
+  .lang-btn.active{background:var(--navy);color:#fff;}
+
+  .form-box{max-width:430px;width:100%;margin:0 auto;}
+  .form-box h2{font-size:30px;font-weight:900;color:var(--navy);letter-spacing:-.4px;margin-bottom:10px;line-height:1.35;}
+  body.en .form-box h2{font-size:34px;letter-spacing:-.8px;line-height:1.15;}
+  .form-box .lead{font-size:15px;color:var(--muted);margin-bottom:28px;}
+
+  .tabs{display:flex;background:#F0F4F8;border-radius:12px;padding:4px;margin-bottom:28px;}
+  .tab{flex:1;padding:11px;text-align:center;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;border-radius:9px;transition:.15s;}
+  .tab.active{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm);}
+
+  .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+  .field label{font-size:13.5px;font-weight:700;color:var(--navy);}
+  .field-row{display:flex;justify-content:space-between;align-items:baseline;}
+  .field-row a{font-size:12.5px;color:var(--teal);font-weight:700;}
+  .field-row a:hover{text-decoration:underline;}
+  input[type="text"],input[type="email"],input[type="password"]{
+    width:100%;padding:13px 14px;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#F9FBFD;border:1.5px solid var(--line);border-radius:12px;transition:.15s;
+  }
+  input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(143,29,61,.1);}
+
+  .pw-wrap{position:relative;}
+  .pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;padding:4px 8px;}
+  .pw-toggle:hover{color:var(--navy);}
+
+  .remember{display:flex;align-items:center;gap:9px;margin-bottom:20px;cursor:pointer;}
+  .remember input{width:17px;height:17px;accent-color:var(--teal-dark);cursor:pointer;}
+  .remember span{font-size:13.5px;color:var(--muted);}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:14px 20px;border-radius:12px;border:none;transition:transform .12s,box-shadow .15s;}
+  .btn-primary{background:linear-gradient(135deg,#74162F 0%,#A92B4C 100%);color:#fff;box-shadow:0 10px 24px -10px rgba(143,29,61,.7);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(143,29,61,.85);}
+
+  .divider{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--muted);font-size:12.5px;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .btn-social{background:#fff;color:var(--ink);border:1.5px solid var(--line);padding:12px 20px;font-weight:700;}
+  .btn-social:hover{border-color:var(--navy);transform:translateY(-1px);}
+  .btn-social svg{width:18px;height:18px;}
+
+  .signup-foot{text-align:center;margin-top:22px;font-size:14px;color:var(--muted);}
+  .signup-foot a{color:var(--teal);font-weight:800;}
+  .signup-foot a:hover{text-decoration:underline;}
+
+  .alert{background:#FFF5EB;border:1.5px solid #FFD9B3;color:#854D00;border-radius:12px;padding:14px 16px;font-size:13.5px;margin-top:18px;line-height:1.7;}
+  .alert b{color:#5A3200;}
+
+  @media (max-width:900px){
+    .page{grid-template-columns:1fr;}
+    .side-brand{padding:40px 28px;}
+    .side-form{padding:40px 28px;}
+    .pitch{max-width:none;}
+    .pitch h1{font-size:28px;}
+    body.en .pitch h1{font-size:32px;}
+  }
+</style>
+</head>
+<body class="th">
+
+<div class="page">
+
+  <!-- LEFT: BRAND PITCH -->
+  <aside class="side-brand">
+    <div class="brand-head">
+      <div class="brand-logo"><img src="assets/logo.jpg" alt="Valixon" onerror="this.style.display='none';this.parentElement.innerHTML='<svg width=24 height=24 viewBox=0 0 24 24 fill=none><path d=\'M6 4h3.5l2.5 9 2.5-9H18L13 20h-2z\' fill=#8F1D3D/></svg>';" /></div>
+      <div>
+        <div class="brand-name">Valixon</div>
+        <span class="brand-sub th-only">คอนซัลท์</span>
+        <span class="brand-sub en-only">Consult</span>
+      </div>
+    </div>
+
+    <div class="pitch">
+      <span class="pill">
+        <span class="th-only">เริ่มต้นจาก 900 บาท / 30 นาที · คุณได้ 70%</span>
+        <span class="en-only">Starting at THB 900 / 30 min · You keep 70%</span>
+      </span>
+      <h1>
+        <span class="th-only">ปรึกษาผู้เชี่ยวชาญตัวจริงของวงการทันตกรรม</span>
+        <span class="en-only">Talk to real operators in Thailand's dental industry</span>
+      </h1>
+      <p>
+        <span class="th-only">ตลาดกลางปรึกษาสำหรับทันตแพทย์ เจ้าของคลินิก และผู้ที่กำลังเข้าสู่วงการ จองคุย 1 ต่อ 1 กับคนที่เคยทำมาแล้ว</span>
+        <span class="en-only">A vertical consultation marketplace for dentists, clinic owners, and new entrants. Book 1 on 1 time with operators who've done it.</span>
+      </p>
+      <ul class="pitch-points">
+        <li>
+          <span class="pp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <span class="th-only">8 หัวข้อเฉพาะวงการ ตั้งแต่เปิดคลินิก จนถึงออกจากธุรกิจ</span>
+          <span class="en-only">8 industry specific topics, from opening to exit</span>
+        </li>
+        <li>
+          <span class="pp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <span class="th-only">ที่ปรึกษาทุกคนผ่านการสัมภาษณ์กับทีม Valixon</span>
+          <span class="en-only">Every advisor vetted by the Valixon team</span>
+        </li>
+        <li>
+          <span class="pp-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <span class="th-only">สรุปประเด็นและ action items ส่งอีเมลใน 24 ชั่วโมง</span>
+          <span class="en-only">Session recap in your inbox within 24 hours</span>
+        </li>
+        <li>
+          <span class="pp-check alt"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <span class="th-only">ยกเลิกฟรีก่อนคุย 24 ชั่วโมง</span>
+          <span class="en-only">Free cancellation up to 24 hours before</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="brand-foot">
+      <span class="th-only">&copy; 2026 บริษัท วาลิกซอน จำกัด · PDPA Thailand</span>
+      <span class="en-only">&copy; 2026 Valixon Co., Ltd. · PDPA Thailand</span>
+    </div>
+  </aside>
+
+  <!-- RIGHT: LOGIN FORM -->
+  <section class="side-form">
+    <div class="form-top">
+      <a href="index.html" class="back-link">
+        <span>←</span>
+        <span class="th-only">กลับหน้าหลัก</span>
+        <span class="en-only">Back to home</span>
+      </a>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="th">TH</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <h2>
+        <span class="th-only">เข้าสู่ระบบ</span>
+        <span class="en-only">Log in to Valixon Consult</span>
+      </h2>
+      <p class="lead">
+        <span class="th-only">ยินดีต้อนรับกลับ เลือกบทบาทของคุณและเข้าสู่ระบบด้วยอีเมลที่ลงทะเบียนไว้</span>
+        <span class="en-only">Welcome back. Pick your role and log in with the email you registered with.</span>
+      </p>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="client">
+          <span class="th-only">ลูกค้า (ผู้ขอปรึกษา)</span>
+          <span class="en-only">Client</span>
+        </div>
+        <div class="tab" data-tab="advisor">
+          <span class="th-only">ที่ปรึกษา</span>
+          <span class="en-only">Advisor</span>
+        </div>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label class="th-only">อีเมล</label>
+          <label class="en-only">Email</label>
+          <input type="email" name="email" required placeholder="you@email.com" />
+        </div>
+        <div class="field">
+          <div class="field-row">
+            <label class="th-only">รหัสผ่าน</label>
+            <label class="en-only">Password</label>
+            <a href="#" class="th-only">ลืมรหัสผ่าน?</a>
+            <a href="#" class="en-only">Forgot password?</a>
+          </div>
+          <div class="pw-wrap">
+            <input type="password" name="password" required />
+            <button type="button" class="pw-toggle" aria-label="toggle password">
+              <span class="th-only">แสดง</span>
+              <span class="en-only">Show</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" name="remember" />
+          <span class="th-only">จำฉันไว้บนเครื่องนี้</span>
+          <span class="en-only">Keep me signed in on this device</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary">
+          <span class="th-only">เข้าสู่ระบบ</span>
+          <span class="en-only">Log in</span>
+        </button>
+
+        <div class="divider">
+          <span class="th-only">หรือ</span>
+          <span class="en-only">or</span>
+        </div>
+
+        <button type="button" class="btn btn-social">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <span class="th-only">เข้าสู่ระบบด้วย Google</span>
+          <span class="en-only">Continue with Google</span>
+        </button>
+
+        <div class="alert" id="prototype-note" style="display:none;">
+          <b class="th-only">หมายเหตุ:</b>
+          <b class="en-only">Note:</b>
+          <span class="th-only"> หลังล็อกอิน คุณจะเห็นสถานะการสัมภาษณ์และการจองของคุณในหน้าหลัก บัญชีที่ปรึกษาเปิดให้ลูกค้าจองหลังผ่านการสัมภาษณ์ 15 นาทีกับทีม Valixon</span>
+          <span class="en-only"> After login you'll see your interview status and bookings on your dashboard. Advisor profiles go live for clients after a 15 minute interview with the Valixon team.</span>
+        </div>
+
+        <div class="signup-foot">
+          <span id="signup-foot-client">
+            <span class="th-only">ยังไม่มีบัญชี? </span>
+            <span class="en-only">New here? </span>
+            <a href="apply.html">
+              <span class="th-only">สมัครเป็นที่ปรึกษา</span>
+              <span class="en-only">Apply to advise</span>
+            </a>
+            <span class="th-only"> หรือ </span>
+            <span class="en-only"> or </span>
+            <a href="index.html#categories">
+              <span class="th-only">เริ่มจองการปรึกษา</span>
+              <span class="en-only">book a session</span>
+            </a>
+          </span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Language switch
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang');
+      document.body.classList.toggle('en', lang === 'en');
+      document.body.classList.toggle('th', lang === 'th');
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  // Tabs (client vs advisor)
+  var note = document.getElementById('prototype-note');
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      if (tab.getAttribute('data-tab') === 'advisor'){
+        note.style.display = 'block';
+      } else {
+        note.style.display = 'none';
+      }
+    });
+  });
+
+  // Password visibility toggle
+  var pwToggle = document.querySelector('.pw-toggle');
+  var pwInput = document.querySelector('[name=password]');
+  pwToggle.addEventListener('click', function(){
+    var showing = pwInput.getAttribute('type') === 'text';
+    pwInput.setAttribute('type', showing ? 'password' : 'text');
+    var en = document.body.classList.contains('en');
+    pwToggle.innerHTML = showing
+      ? (en ? '<span class="en-only">Show</span>' : '<span class="th-only">แสดง</span>')
+      : (en ? '<span class="en-only">Hide</span>' : '<span class="th-only">ซ่อน</span>');
+  });
+
+  // Login submit — verifies credentials against localStorage and redirects to dashboard
+  document.getElementById('login-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var en = document.body.classList.contains('en');
+    var active = document.querySelector('.tab.active').getAttribute('data-tab');
+    var expectedRole = active === 'advisor' ? 'advisor' : 'client';
+    var email = (document.querySelector('[name=email]').value || '').trim().toLowerCase();
+    var pw = document.querySelector('[name=password]').value;
+    if (!email || !pw){
+      alert(en ? 'Enter your email and password.' : 'กรุณากรอกอีเมลและรหัสผ่าน'); return;
+    }
+    var users = {};
+    try { users = JSON.parse(localStorage.getItem('valixon_consult_users') || '{}'); } catch(e){}
+    var user = users[email];
+    if (!user){
+      var signupUrl = expectedRole === 'advisor' ? 'apply.html' : 'signup.html';
+      if (confirm(en
+        ? 'No account found for that email. Create a new ' + expectedRole + ' account?'
+        : 'ยังไม่พบบัญชีนี้ในระบบ ต้องการสร้างบัญชี' + (expectedRole === 'advisor' ? 'ที่ปรึกษา' : 'ผู้ขอปรึกษา') + 'ใหม่หรือไม่?')){
+        window.location.href = signupUrl;
+      }
+      return;
+    }
+    if (user.password !== pw){
+      alert(en ? 'Incorrect password.' : 'รหัสผ่านไม่ถูกต้อง'); return;
+    }
+    if (user.role !== expectedRole){
+      alert(en
+        ? 'That account is a ' + user.role + ' account. Switch tab and try again.'
+        : 'บัญชีนี้เป็นบัญชี' + (user.role === 'advisor' ? 'ที่ปรึกษา' : 'ผู้ขอปรึกษา') + ' กรุณาสลับแท็บแล้วลองใหม่');
+      return;
+    }
+    // Log in
+    localStorage.setItem('valixon_consult_session', JSON.stringify({
+      email: email, role: user.role, name: ((user.first_name || '') + ' ' + (user.last_name || '')).trim()
+    }));
+    window.location.href = 'dashboard.html';
+  });
+</script>
+</body>
+</html>

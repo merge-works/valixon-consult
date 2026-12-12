@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valixon Consult · จองการปรึกษา</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C2943'/%3E%3Cpath d='M20 18h7l5 16 5-16h7L34 46h-4z' fill='%238F1D3D'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0C2943;--navy-2:#071E35;--teal:#8F1D3D;--teal-dark:#74162F;--mint:#FBEBEF;
+    --bg:#F6F9FB;--ink:#102A43;--muted:#5A6B7B;--line:#E4EBF1;--white:#ffffff;
+    --accent-hi:#A92B4C;--success:#0C6B4F;--success-bg:#E6F4EF;
+    --shadow:0 18px 45px -20px rgba(14,42,71,.35);--shadow-sm:0 8px 24px -12px rgba(14,42,71,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Noto Sans Thai','Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;}
+  body.en{font-family:'Inter',sans-serif;line-height:1.55;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  body.th .en-only{display:none !important;}
+  body.en .th-only{display:none !important;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1140px;margin:0 auto;gap:18px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.4px;color:var(--navy);}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo-sub{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-left:2px;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--white);}
+  .lang-btn{border:none;background:none;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit;transition:.15s;}
+  .lang-btn.active{background:var(--navy);color:#fff;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:12px 22px;border-radius:999px;border:none;transition:transform .12s,box-shadow .15s;text-decoration:none;}
+  .btn-primary{background:linear-gradient(135deg,#74162F 0%,#A92B4C 100%);color:#fff;box-shadow:0 10px 24px -10px rgba(143,29,61,.7);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+  .btn-light{background:#fff;color:var(--navy);border:1px solid var(--line);}
+
+  /* HEADER */
+  .head{padding:40px 0 24px;}
+  .back-link{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:700;font-size:14px;margin-bottom:18px;}
+  .kicker{text-transform:uppercase;letter-spacing:1.5px;font-size:12px;font-weight:800;color:var(--teal-dark);margin-bottom:10px;}
+  .head h1{font-size:30px;font-weight:900;color:var(--navy);letter-spacing:-.4px;line-height:1.35;}
+  body.en .head h1{font-size:36px;letter-spacing:-.8px;line-height:1.15;}
+
+  /* GRID */
+  .book-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-bottom:60px;}
+
+  /* ADVISOR CARD */
+  .adv{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:28px;}
+  .adv-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px;}
+  .adv-photo{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;border:3px solid var(--mint);}
+  .adv-photo img{width:100%;height:100%;object-fit:cover;}
+  .adv-info{flex:1;}
+  .adv-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  .adv-badge{display:inline-block;background:linear-gradient(135deg,#74162F,#A92B4C);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:999px;}
+  .adv-badge.soft{background:var(--mint);color:var(--teal-dark);}
+  .adv-info h2{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.2px;margin-bottom:3px;}
+  .adv-info .role{font-size:13px;color:var(--teal-dark);font-weight:700;}
+  .adv-bio{font-size:14px;color:var(--muted);line-height:1.8;padding-top:16px;border-top:1px solid var(--line);}
+  .adv-meta{display:flex;gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);flex-wrap:wrap;}
+  .adv-meta b{color:var(--navy);}
+
+  /* BOOKING PANEL */
+  .book-panel{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:28px;}
+  .topic-pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal-dark);font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:18px;}
+  .book-panel h3{font-size:16px;color:var(--navy);font-weight:800;margin-bottom:12px;}
+
+  /* DAY PICKER */
+  .day-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;}
+  .day{min-width:62px;flex-shrink:0;padding:10px 6px;border:1.5px solid var(--line);border-radius:12px;text-align:center;cursor:pointer;background:#F9FBFD;transition:.15s;}
+  .day:hover{border-color:var(--teal);}
+  .day.sel{border-color:var(--teal);background:var(--mint);}
+  .day-dow{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.5px;text-transform:uppercase;}
+  .day.sel .day-dow{color:var(--teal-dark);}
+  .day-d{font-size:19px;font-weight:900;color:var(--navy);line-height:1.2;margin-top:2px;}
+  .day.sel .day-d{color:var(--teal-dark);}
+  .day-m{font-size:10.5px;color:var(--muted);font-weight:700;}
+
+  /* SLOT PICKER */
+  .slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px;}
+  .slot{padding:11px 8px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:#F9FBFD;text-align:center;font-weight:700;font-size:13px;color:var(--navy);transition:.15s;}
+  .slot:hover{border-color:var(--teal);}
+  .slot.sel{border-color:var(--teal);background:var(--teal-dark);color:#fff;}
+  .slot.taken{opacity:.4;cursor:not-allowed;background:#F0F4F8;}
+
+  /* SIGNUP INLINE */
+  .mini-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .mini-field label{font-size:13px;font-weight:700;color:var(--navy);}
+  .mini-field input{padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#F9FBFD;font-family:inherit;font-size:14.5px;}
+  .mini-field input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(143,29,61,.1);}
+  .mini-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0;}
+
+  /* TOTAL BOX */
+  .total{background:#F9FBFD;border-radius:12px;padding:16px;margin-bottom:16px;}
+  .total-row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px;}
+  .total-row:last-child{margin-bottom:0;padding-top:10px;border-top:1px solid var(--line);font-weight:800;color:var(--navy);font-size:16px;}
+  .total-row b{color:var(--navy);}
+
+  /* SUCCESS */
+  .book-success{display:none;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:40px;text-align:center;margin-bottom:60px;}
+  .book-success.show{display:block;}
+  .success-ic{width:72px;height:72px;border-radius:50%;background:var(--success-bg);color:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+  .success-ic svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .book-success h2{font-size:26px;color:var(--navy);font-weight:900;margin-bottom:10px;letter-spacing:-.3px;}
+  .book-success p{color:var(--muted);font-size:15px;max-width:460px;margin:0 auto 24px;line-height:1.75;}
+  .success-detail{background:#F9FBFD;border-radius:12px;padding:18px;max-width:420px;margin:0 auto 24px;text-align:left;font-size:14px;color:var(--ink);}
+  .success-detail b{color:var(--navy);}
+
+  @media (max-width:860px){
+    .book-grid{grid-template-columns:1fr;}
+    .mini-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body class="th">
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><img src="assets/logo.jpg" alt="Valixon" onerror="this.style.display='none';" /></span>
+      <span>Valixon</span>
+      <span class="logo-sub th-only">คอนซัลท์</span>
+      <span class="logo-sub en-only">Consult</span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="th">TH</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="login.html" class="btn btn-light th-only">เข้าสู่ระบบ</a>
+      <a href="login.html" class="btn btn-light en-only">Log in</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section class="head">
+  <a href="index.html" class="back-link">
+    <span>←</span>
+    <span class="th-only">กลับหน้าหลัก</span>
+    <span class="en-only">Back to home</span>
+  </a>
+  <div class="kicker th-only">จองการปรึกษา</div>
+  <div class="kicker en-only">Book a session</div>
+  <h1>
+    <span class="th-only">ปรึกษาหัวข้อ </span>
+    <span class="en-only">On </span>
+    <span class="hl" id="topic-name">—</span>
+  </h1>
+</section>
+
+<!-- SUCCESS SCREEN -->
+<section class="book-success" id="success">
+  <div class="success-ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+  <h2>
+    <span class="th-only">จองเรียบร้อยแล้ว</span>
+    <span class="en-only">Booking confirmed</span>
+  </h2>
+  <p>
+    <span class="th-only">ระบบส่งลิงก์ Google Meet และรายละเอียดการชำระเงินไปที่อีเมลและ Line ของคุณแล้ว คุณดูการจองได้ทุกเมื่อในหน้าหลัก</span>
+    <span class="en-only">The Google Meet link and payment details are on their way to your email and Line. You can view the booking anytime from your dashboard.</span>
+  </p>
+  <div class="success-detail" id="success-detail"></div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <a href="dashboard.html" class="btn btn-primary th-only">ไปที่หน้าหลักของฉัน</a>
+    <a href="dashboard.html" class="btn btn-primary en-only">Go to my dashboard</a>
+    <a href="index.html#categories" class="btn btn-light th-only">จองอีกหัวข้อ</a>
+    <a href="index.html#categories" class="btn btn-light en-only">Book another topic</a>
+  </div>
+</section>
+
+<!-- MAIN BOOK FLOW -->
+<section class="book-grid" id="book-grid">
+
+  <!-- ADVISOR SIDE -->
+  <div class="adv">
+    <div class="adv-head">
+      <div class="adv-photo"><img src="assets/kook-1.jpg" alt="Dr. Kook" onerror="this.parentElement.innerHTML='K';" /></div>
+      <div class="adv-info">
+        <div class="adv-badges">
+          <span class="adv-badge th-only">พาร์ตเนอร์ที่ Valixon</span>
+          <span class="adv-badge en-only">Partner at Valixon</span>
+          <span class="adv-badge soft">Wellness &amp; Lifestyle</span>
+        </div>
+        <h2 class="th-only">ทพญ. Nitthakarn Detkhrut (คุก)</h2>
+        <h2 class="en-only">Dr. Nitthakarn Detkhrut (Kook)</h2>
+        <div class="role th-only">Wellness &amp; Lifestyle Dentist · 14 ปี</div>
+        <div class="role en-only">Wellness &amp; Lifestyle Dentist · 14 years</div>
+      </div>
+    </div>
+    <p class="adv-bio th-only">เชี่ยวชาญด้าน Wellness Dentistry และ Lifestyle Dentistry การออกแบบคลินิกที่เน้นประสบการณ์คนไข้ระดับพรีเมียม การวางแผนรักษาแบบองค์รวม และการสร้างคลินิกให้เป็นแบรนด์ไลฟ์สไตล์ พาร์ตเนอร์ร่วมก่อตั้ง Valixon ดูแลด้านมาตรฐานทางคลินิก</p>
+    <p class="adv-bio en-only">Specialist in Wellness and Lifestyle Dentistry: premium patient-experience clinic design, holistic treatment planning, and building clinics as lifestyle brands. Co-founding Partner at Valixon, overseeing clinical standards.</p>
+    <div class="adv-meta">
+      <div><b>120+</b> <span class="th-only">ครั้งปรึกษา</span><span class="en-only">sessions</span></div>
+      <div><b>4.9</b> <span class="th-only">คะแนน</span><span class="en-only">rating</span></div>
+      <div><b class="th-only">ไทย / อังกฤษ</b><b class="en-only">Thai / English</b></div>
+    </div>
+  </div>
+
+  <!-- BOOKING PANEL -->
+  <div class="book-panel">
+    <div class="topic-pill" id="topic-pill">
+      <span>📍</span>
+      <span id="topic-pill-label">—</span>
+    </div>
+
+    <h3 class="th-only">1. เลือกวัน</h3>
+    <h3 class="en-only">1. Pick a day</h3>
+    <div class="day-row" id="day-row"></div>
+
+    <h3 class="th-only">2. เลือกเวลา</h3>
+    <h3 class="en-only">2. Pick a time</h3>
+    <div class="slot-grid" id="slot-grid"></div>
+
+    <div id="client-fields">
+      <h3 class="th-only">3. ข้อมูลของคุณ</h3>
+      <h3 class="en-only">3. Your info</h3>
+      <div class="mini-row">
+        <div class="mini-field">
+          <label class="th-only">ชื่อ</label>
+          <label class="en-only">First name</label>
+          <input type="text" id="c-fn" required />
+        </div>
+        <div class="mini-field">
+          <label class="th-only">นามสกุล</label>
+          <label class="en-only">Last name</label>
+          <input type="text" id="c-ln" required />
+        </div>
+      </div>
+      <div class="mini-field">
+        <label class="th-only">อีเมล</label>
+        <label class="en-only">Email</label>
+        <input type="email" id="c-email" required />
+      </div>
+      <div class="mini-row">
+        <div class="mini-field">
+          <label class="th-only">เบอร์โทร</label>
+          <label class="en-only">Phone</label>
+          <input type="tel" id="c-phone" required />
+        </div>
+        <div class="mini-field">
+          <label class="th-only">Line ID</label>
+          <label class="en-only">Line ID</label>
+          <input type="text" id="c-line" />
+        </div>
+      </div>
+      <div class="mini-field">
+        <label class="th-only">ตั้งรหัสผ่าน (สร้างบัญชี) </label>
+        <label class="en-only">Create a password</label>
+        <input type="password" id="c-pw" minlength="8" />
+        <span style="font-size:12px;color:var(--muted);">
+          <span class="th-only">ใช้เข้าสู่ระบบและดูการจองของคุณ</span>
+          <span class="en-only">Used to log in and view your bookings</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="total">
+      <div class="total-row">
+        <span class="th-only">ค่าปรึกษา 30 นาที</span>
+        <span class="en-only">30 min session</span>
+        <b>฿900</b>
+      </div>
+      <div class="total-row" style="font-size:12px;">
+        <span class="th-only">ที่ปรึกษาได้รับ 70%</span>
+        <span class="en-only">Advisor receives 70%</span>
+        <span>฿630</span>
+      </div>
+      <div class="total-row">
+        <span class="th-only">ยอดชำระวันนี้</span>
+        <span class="en-only">Pay today</span>
+        <b>฿900</b>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="confirm-btn" style="width:100%;" disabled>
+      <span class="th-only">ยืนยันและชำระเงิน</span>
+      <span class="en-only">Confirm and pay</span>
+    </button>
+    <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">
+      <span class="th-only">ยกเลิกฟรีก่อนคุย 24 ชั่วโมง · PromptPay หรือบัตรเครดิต</span>
+      <span class="en-only">Free cancellation up to 24h before · PromptPay or card</span>
+    </p>
+  </div>
+
+</section>
+
+</div>
+
+<script>
+  // Language switch
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang');
+      document.body.classList.toggle('en', lang === 'en');
+      document.body.classList.toggle('th', lang === 'th');
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  var TOPICS = {
+    new_clinic: {th:'เปิดคลินิกแรก', en:'Opening your first clinic'},
+    partner_conflict: {th:'หุ้นส่วนและสัญญาผู้ถือหุ้น', en:'Partners & shareholder agreements'},
+    marketing: {th:'การตลาดและคนไข้ใหม่', en:'Marketing & new patients'},
+    team_hr: {th:'บริหารทีมและ HR', en:'Team & HR management'},
+    finance_tax: {th:'การเงินและภาษีคลินิก', en:'Clinic finance & tax'},
+    ma_exit: {th:'ซื้อ ขาย และวางแผนออก', en:'Buy / sell / exit planning'},
+    regulation: {th:'อย. และกฎหมายสาธารณสุข', en:'FDA & health regulation'},
+    wellness: {th:'Wellness & Lifestyle Dentistry', en:'Wellness & Lifestyle Dentistry'},
+    tech_ai: {th:'เทคโนโลยีและ AI ในคลินิก', en:'Tech & AI in the clinic'},
+    patient_lawsuit: {th:'ถูกคนไข้ฟ้องร้องคลินิก / สถานพยาบาล', en:'Patient complaints and lawsuits'},
+    burnout_wellbeing: {th:'Burnout, lifestyle และจิตวิทยาในการทำงาน', en:'Burnout, lifestyle & work psychology'}
+  };
+
+  // Read ?topic=&advisor=
+  var qs = new URLSearchParams(window.location.search);
+  var topic = qs.get('topic') || 'wellness';
+  if (!TOPICS[topic]) topic = 'wellness';
+  var isEn = document.body.classList.contains('en');
+  document.getElementById('topic-name').textContent = TOPICS[topic].th;
+  document.getElementById('topic-pill-label').textContent = TOPICS[topic].th;
+
+  // Build 14-day picker from tomorrow
+  var dayRow = document.getElementById('day-row');
+  var DOW_TH = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+  var MON_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var days = [];
+  for (var i=1; i<=14; i++){
+    var d = new Date(); d.setDate(d.getDate() + i);
+    days.push(d);
+    var el = document.createElement('div');
+    el.className = 'day';
+    el.dataset.iso = d.toISOString().slice(0,10);
+    el.innerHTML = '<div class="day-dow">' + DOW_TH[d.getDay()] + '</div>' +
+                   '<div class="day-d">' + d.getDate() + '</div>' +
+                   '<div class="day-m">' + MON_TH[d.getMonth()] + '</div>';
+    el.addEventListener('click', function(){
+      document.querySelectorAll('.day').forEach(function(x){ x.classList.remove('sel'); });
+      this.classList.add('sel');
+      selectedDate = this.dataset.iso;
+      refreshSlots();
+      updateConfirmState();
+    });
+    dayRow.appendChild(el);
+  }
+
+  var SLOTS = ['10:00','11:00','13:30','14:30','16:00','18:00'];
+  var selectedDate = null, selectedTime = null;
+
+  function refreshSlots(){
+    var g = document.getElementById('slot-grid');
+    g.innerHTML = '';
+    SLOTS.forEach(function(t){
+      var el = document.createElement('div');
+      el.className = 'slot';
+      el.textContent = t;
+      // Pseudo-randomly mark 1 slot as taken per day
+      var taken = (selectedDate && (parseInt(selectedDate.slice(-2),10) + SLOTS.indexOf(t)) % 7 === 0);
+      if (taken){ el.classList.add('taken'); }
+      else {
+        el.addEventListener('click', function(){
+          document.querySelectorAll('.slot').forEach(function(x){ x.classList.remove('sel'); });
+          this.classList.add('sel');
+          selectedTime = t;
+          updateConfirmState();
+        });
+      }
+      g.appendChild(el);
+    });
+    selectedTime = null;
+  }
+  // Initial slots (placeholder before date picked)
+  document.getElementById('slot-grid').innerHTML =
+    '<div class="slot taken" style="grid-column:span 3;cursor:default;opacity:.6;">' +
+    (document.body.classList.contains('en') ? 'Pick a day first' : 'เลือกวันก่อน') + '</div>';
+
+  // Session-aware prefill
+  var session, user;
+  try {
+    session = JSON.parse(localStorage.getItem('valixon_consult_session') || 'null');
+    var users = JSON.parse(localStorage.getItem('valixon_consult_users') || '{}');
+    user = session ? users[session.email] : null;
+  } catch(e){}
+
+  if (session && user && user.role === 'client'){
+    document.getElementById('c-fn').value = user.first_name || '';
+    document.getElementById('c-ln').value = user.last_name || '';
+    document.getElementById('c-email').value = user.email || '';
+    document.getElementById('c-phone').value = user.phone || '';
+    document.getElementById('c-line').value = user.line_id || '';
+    document.getElementById('c-pw').closest('.mini-field').style.display = 'none';
+    var h3 = document.querySelector('#client-fields h3');
+    h3.innerHTML = '<span class="th-only">3. ยืนยันข้อมูลติดต่อ (ล็อกอินอยู่)</span><span class="en-only">3. Confirm your contact info (signed in)</span>';
+  }
+
+  function updateConfirmState(){
+    var b = document.getElementById('confirm-btn');
+    var hasInfo = document.getElementById('c-fn').value && document.getElementById('c-ln').value && document.getElementById('c-email').value && document.getElementById('c-phone').value;
+    b.disabled = !(selectedDate && selectedTime && hasInfo);
+  }
+  ['c-fn','c-ln','c-email','c-phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateConfirmState);
+  });
+
+  // Confirm
+  document.getElementById('confirm-btn').addEventListener('click', function(){
+    var en = document.body.classList.contains('en');
+    var email = (document.getElementById('c-email').value || '').trim().toLowerCase();
+    var pw = document.getElementById('c-pw').value;
+
+    // Create account if new
+    var users = {};
+    try { users = JSON.parse(localStorage.getItem('valixon_consult_users') || '{}'); } catch(e){}
+    if (!users[email]){
+      if (!pw || pw.length < 8){
+        alert(en ? 'Please create a password (at least 8 characters) so you can view your bookings.' : 'กรุณาตั้งรหัสผ่าน (อย่างน้อย 8 ตัวอักษร) เพื่อดูการจองของคุณ');
+        return;
+      }
+      users[email] = {
+        role:'client', status:'active',
+        first_name: document.getElementById('c-fn').value,
+        last_name: document.getElementById('c-ln').value,
+        email: email,
+        phone: document.getElementById('c-phone').value,
+        line_id: document.getElementById('c-line').value,
+        focus_topics: [topic],
+        password: pw,
+        created_at: new Date().toISOString()
+      };
+      localStorage.setItem('valixon_consult_users', JSON.stringify(users));
+    }
+    // Log in
+    localStorage.setItem('valixon_consult_session', JSON.stringify({
+      email: email, role: 'client',
+      name: (document.getElementById('c-fn').value + ' ' + document.getElementById('c-ln').value).trim()
+    }));
+
+    // Save booking
+    var booking = {
+      id: 'b_' + Date.now().toString(36),
+      client_email: email,
+      client_name: (document.getElementById('c-fn').value + ' ' + document.getElementById('c-ln').value).trim(),
+      advisor_id: 'kook',
+      advisor_name: 'Dr. Nitthakarn Detkhrut (Kook)',
+      topic: topic,
+      date: selectedDate,
+      time: selectedTime,
+      status: 'upcoming',
+      price: 900,
+      advisor_share: 630,
+      created_at: new Date().toISOString()
+    };
+    var bookings = [];
+    try { bookings = JSON.parse(localStorage.getItem('valixon_consult_bookings') || '[]'); } catch(e){}
+    bookings.push(booking);
+    localStorage.setItem('valixon_consult_bookings', JSON.stringify(bookings));
+
+    // Success
+    var detail = '<b>' + (en ? TOPICS[topic].en : TOPICS[topic].th) + '</b><br>' +
+                 (en ? 'with Dr. Nitthakarn Detkhrut (Kook)' : 'กับ ทพญ. Nitthakarn Detkhrut (คุก)') + '<br>' +
+                 selectedDate + ' · ' + selectedTime + '<br>' +
+                 (en ? 'Paid: ฿900' : 'ชำระ: ฿900');
+    document.getElementById('success-detail').innerHTML = detail;
+    document.getElementById('book-grid').style.display = 'none';
+    document.getElementById('success').classList.add('show');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
