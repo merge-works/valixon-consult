@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valixon Consult · สมัครเป็นที่ปรึกษา · For advisors</title>
+<meta name="description" content="สมัครเป็นที่ปรึกษาบน Valixon Consult คุณเก็บ 70% ของทุกครั้งที่คุย ตั้งราคาตัวเองได้ เริ่มต้น 900 บาท / 30 นาที ไม่มีค่าสมาชิก ไม่มี quota" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C2943'/%3E%3Cpath d='M20 18h7l5 16 5-16h7L34 46h-4z' fill='%238F1D3D'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0C2943;--navy-2:#071E35;--teal:#8F1D3D;--teal-dark:#74162F;--mint:#FBEBEF;
+    --bg:#F6F9FB;--ink:#102A43;--muted:#5A6B7B;--line:#E4EBF1;--white:#ffffff;
+    --accent-hi:#A92B4C;--rose:#C76878;
+    --radius:18px;--shadow:0 18px 45px -20px rgba(14,42,71,.35);--shadow-sm:0 8px 24px -12px rgba(14,42,71,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Noto Sans Thai','Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;}
+  body.en{font-family:'Inter',sans-serif;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  section{scroll-margin-top:92px;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+  .hl{color:var(--teal);}
+  body.th .en-only{display:none !important;}
+  body.en .th-only{display:none !important;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(246,249,251,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--navy);letter-spacing:-.3px;}
+  .logo-mark{width:34px;height:34px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .logo-mark img{width:100%;height:100%;object-fit:cover;}
+  .logo-sub{font-size:13px;color:var(--teal);font-weight:600;letter-spacing:0;}
+  .nav-links{display:flex;gap:28px;font-size:14.5px;color:var(--ink);font-weight:500;}
+  .nav-links a{transition:color .15s;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-right{display:flex;gap:10px;align-items:center;}
+  .lang-switch{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:0;}
+  .lang-btn{background:transparent;border:none;padding:6px 13px;cursor:pointer;font-weight:700;font-size:12.5px;color:var(--muted);border-radius:999px;transition:.15s;font-family:inherit;}
+  .lang-btn.active{background:var(--navy);color:#fff;}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:14.5px;cursor:pointer;transition:transform .12s,box-shadow .2s;border:none;font-family:inherit;line-height:1;}
+  .btn-primary{background:linear-gradient(135deg,var(--teal-dark) 0%,var(--accent-hi) 100%);color:#fff;box-shadow:0 10px 24px -10px rgba(143,29,61,.6);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(143,29,61,.75);}
+  .btn-light{background:#fff;color:var(--navy);border:1.5px solid var(--line);}
+  .btn-light:hover{border-color:var(--navy);}
+  .btn-nav{padding:9px 20px;font-size:13.5px;}
+
+  /* HERO */
+  .hero-sec{padding:72px 0 44px;background:radial-gradient(900px 500px at 50% 0,rgba(169,43,76,.10),transparent),linear-gradient(170deg,#F6F9FB 0%,#EBF1F6 100%);}
+  .hero-center{max-width:780px;margin:0 auto;text-align:center;}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal-dark);padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px;margin-bottom:22px;}
+  .pill .dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.25);}}
+  .hero-center h1{font-size:46px;font-weight:900;color:var(--navy);letter-spacing:-.9px;line-height:1.2;margin-bottom:20px;}
+  body.en .hero-center h1{font-size:52px;letter-spacing:-1.2px;line-height:1.1;}
+  .hero-center .lead{font-size:18px;color:var(--muted);margin-bottom:34px;line-height:1.75;}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;}
+  .hero-sub{font-size:13.5px;color:var(--muted);}
+
+  /* SECTIONS */
+  .section{padding:84px 0;}
+  .kicker{text-transform:uppercase;letter-spacing:.3em;font-size:12px;color:var(--teal);font-weight:800;margin-bottom:14px;}
+  .section h2{font-size:34px;line-height:1.3;color:var(--navy);letter-spacing:-.4px;}
+  body.en .section h2{font-size:38px;letter-spacing:-.8px;}
+  .head-center{text-align:center;max-width:720px;margin:0 auto 52px;}
+  .head-center .lead{color:var(--muted);font-size:16.5px;margin-top:14px;line-height:1.8;}
+
+  /* PRICING (economics) */
+  .price-sec{background:linear-gradient(180deg,#fff 0%,#F6F9FB 100%);}
+  .price-card{max-width:620px;margin:0 auto;background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:44px 42px;text-align:center;box-shadow:var(--shadow);}
+  .price-head{margin-bottom:12px;}
+  .price-main{font-size:56px;font-weight:900;color:var(--navy);letter-spacing:-1.6px;}
+  .price-unit{font-size:17px;color:var(--muted);margin-left:8px;}
+  .price-tag{color:var(--muted);font-size:14.5px;margin:12px 0 28px;line-height:1.7;}
+  .price-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .split-box{background:var(--mint);border-radius:16px;padding:22px 16px;}
+  .split-box.navy{background:var(--navy);color:#fff;}
+  .split-pct{font-size:36px;font-weight:900;color:var(--teal);letter-spacing:-.6px;margin-bottom:6px;}
+  .split-box.navy .split-pct{color:var(--rose);}
+  .split-lab{font-size:13px;color:var(--teal-dark);font-weight:700;line-height:1.55;}
+  .split-box.navy .split-lab{color:#C4D2E0;}
+
+  /* BECOME / BENEFITS */
+  .become-sec{background:radial-gradient(700px 400px at 30% 40%,rgba(169,43,76,.20),transparent),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:92px 0;}
+  .become-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+  .become-grid h2{color:#fff;font-size:34px;line-height:1.35;margin-bottom:18px;letter-spacing:-.3px;}
+  body.en .become-grid h2{font-size:38px;line-height:1.2;letter-spacing:-.8px;}
+  .become-grid p{color:#C4D2E0;font-size:17px;margin-bottom:14px;line-height:1.8;}
+  .become-list{list-style:none;padding:0;margin:22px 0 28px;}
+  .become-list li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;color:#E8F0F9;font-size:15px;}
+  .become-check{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px;}
+  .become-check svg{width:11px;height:11px;}
+  .become-card{background:rgba(255,255,255,.07);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:34px 30px;}
+  .become-card h3{color:#fff;font-size:22px;font-weight:800;margin-bottom:8px;}
+  .become-card .lead-sub{color:#C4D2E0;font-size:14.5px;margin-bottom:22px;}
+  .become-card .earn-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+  .become-card .earn-row:last-child{border-bottom:none;}
+  .earn-lab{color:#C4D2E0;font-size:14.5px;}
+  .earn-val{color:#fff;font-weight:800;font-size:16px;}
+  .earn-val.hl{color:#FFD4DF;font-size:19px;}
+
+  /* FINAL CTA */
+  .final-cta{padding:92px 0;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;text-align:center;}
+  .final-cta h2{color:#fff;font-size:36px;margin-bottom:16px;line-height:1.35;letter-spacing:-.3px;}
+  body.en .final-cta h2{font-size:40px;line-height:1.15;letter-spacing:-.8px;}
+  .final-cta p{color:#C4D2E0;font-size:17px;margin-bottom:34px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.75;}
+  .final-cta .hero-ctas{justify-content:center;}
+
+  /* FOOTER */
+  footer{background:var(--navy-2);color:#C4D2E0;padding:64px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  .footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:19px;margin-bottom:14px;}
+  .footer-tag{font-size:14px;line-height:1.75;max-width:360px;}
+  .footer-col h5{color:#fff;font-size:14px;margin-bottom:16px;letter-spacing:.3px;text-transform:uppercase;}
+  .footer-col a{display:block;margin-bottom:11px;font-size:14px;transition:color .15s;}
+  .footer-col a:hover{color:var(--rose);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;color:#8FA4B8;}
+
+  @media (max-width:900px){
+    .become-grid{grid-template-columns:1fr;gap:36px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .hero-center h1{font-size:34px;}
+    body.en .hero-center h1{font-size:38px;}
+    .section h2,.final-cta h2,.become-grid h2{font-size:28px;}
+    .price-main{font-size:44px;}
+    .price-card{padding:32px 24px;}
+  }
+</style>
+</head>
+<body class="th">
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><img src="assets/logo.jpg" alt="Valixon" onerror="this.style.display='none';this.parentElement.innerHTML='<svg width=20 height=20 viewBox=0 0 24 24 fill=none xmlns=http://www.w3.org/2000/svg><path d=\'M6 4h3.5l2.5 9 2.5-9H18L13 20h-2z\' fill=#8F1D3D/></svg>';" /></span>
+      <span>Valixon</span>
+      <span class="logo-sub th-only">คอนซัลท์</span>
+      <span class="logo-sub en-only">Consult</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="th-only">สำหรับลูกค้า</a>
+      <a href="index.html" class="en-only">For clients</a>
+      <a href="#pricing" class="th-only">ส่วนแบ่งรายได้</a>
+      <a href="#pricing" class="en-only">Revenue share</a>
+      <a href="#benefits" class="th-only">ทำไมต้อง Valixon</a>
+      <a href="#benefits" class="en-only">Why Valixon</a>
+      <a href="#earnings" class="th-only">ตัวอย่างรายได้</a>
+      <a href="#earnings" class="en-only">Earnings</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="th">TH</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="login.html" class="btn btn-light btn-nav th-only">เข้าสู่ระบบ</a>
+      <a href="login.html" class="btn btn-light btn-nav en-only">Log in</a>
+      <a href="apply.html" class="btn btn-primary btn-nav th-only">สมัครเป็นที่ปรึกษา</a>
+      <a href="apply.html" class="btn btn-primary btn-nav en-only">Apply to advise</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-sec">
+  <div class="wrap">
+    <div class="hero-center">
+      <span class="pill">
+        <span class="dot"></span>
+        <span class="th-only">เปิดรับที่ปรึกษารุ่นผู้ก่อตั้ง</span>
+        <span class="en-only">Founding advisor cohort open</span>
+      </span>
+      <h1>
+        <span class="th-only">เปลี่ยนประสบการณ์ 10 ปีของคุณ ให้สร้างรายได้ทุกสัปดาห์</span>
+        <span class="en-only">Turn your decade of operator experience into weekly income</span>
+      </h1>
+      <p class="lead">
+        <span class="th-only">คุณเก็บ 70% ของทุกครั้งที่คุย เลือกเวลาเองว่าว่างเมื่อไร ตั้งราคาตัวเองได้ Valixon ทำการตลาดและจับคู่ลูกค้าให้ คุณแค่มาโผล่ตามเวลาที่จอง</span>
+        <span class="en-only">You keep 70% of every session. Set your own hours. Set your own rate. Valixon handles marketing, matching, and payments. You just show up at the time you set.</span>
+      </p>
+      <div class="hero-ctas">
+        <a href="apply.html" class="btn btn-primary th-only">สมัครเป็นที่ปรึกษา</a>
+        <a href="apply.html" class="btn btn-primary en-only">Apply to be an advisor</a>
+        <a href="#pricing" class="btn btn-light th-only">ดูส่วนแบ่งรายได้</a>
+        <a href="#pricing" class="btn btn-light en-only">See revenue share</a>
+      </div>
+      <p class="hero-sub th-only">ใช้เวลาสมัคร 10 นาที ทีม Valixon ติดต่อกลับใน 2 วันทำการ</p>
+      <p class="hero-sub en-only">Takes 10 minutes. Valixon replies within 2 business days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / REVENUE SHARE -->
+<section class="section price-sec" id="pricing">
+  <div class="wrap">
+    <div class="head-center">
+      <div class="kicker th-only">ส่วนแบ่งที่โปร่งใส</div>
+      <div class="kicker en-only">Transparent split</div>
+      <h2>
+        <span class="th-only">เริ่มต้นจาก 900 บาท / 30 นาที</span>
+        <span class="en-only">Starting at THB 900 / 30 min session</span>
+      </h2>
+      <p class="lead">
+        <span class="th-only">ราคาเริ่มต้นสำหรับทุกหัวข้อ ที่ปรึกษาแต่ละคนตั้งราคาตัวเองได้ ไม่มีสมาชิกรายเดือน ไม่มีค่ามัดจำ ที่ปรึกษาได้ส่วนแบ่งสูงสุดในตลาด</span>
+        <span class="en-only">Starting rate across every topic. Each advisor sets their own fee. No membership. No deposit. Advisors keep the highest share in the market.</span>
+      </p>
+    </div>
+    <div class="price-card">
+      <div class="price-head">
+        <span class="price-main">฿900</span>
+        <span class="price-unit th-only">/ 30 นาที</span>
+        <span class="price-unit en-only">/ 30 min</span>
+      </div>
+      <p class="price-tag">
+        <span class="th-only">คุยผ่าน Zoom พร้อมสรุปหลังคุยส่งอีเมลภายใน 24 ชั่วโมง ขออัดวิดีโอส่งให้ได้ที่ 100 บาท</span>
+        <span class="en-only">Live on Zoom plus a written recap in the client's inbox within 24 hours. Recording available on request for THB 100.</span>
+      </p>
+      <div class="price-split">
+        <div class="split-box">
+          <div class="split-pct">70%</div>
+          <div class="split-lab th-only">ที่ปรึกษาได้รับ<br />630 บาท ต่อครั้ง (ก่อน VAT)</div>
+          <div class="split-lab en-only">To the advisor<br />THB 630 per session, before VAT</div>
+        </div>
+        <div class="split-box navy">
+          <div class="split-pct">30%</div>
+          <div class="split-lab th-only">ค่าดำเนินการ<br />แพลตฟอร์ม Valixon</div>
+          <div class="split-lab en-only">Platform fee<br />Valixon operations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS + EARNINGS EXAMPLE -->
+<section class="become-sec" id="benefits">
+  <div class="wrap">
+    <div class="become-grid">
+      <div>
+        <span class="pill">
+          <span class="dot"></span>
+          <span class="th-only">ทำไมต้อง Valixon</span>
+          <span class="en-only">Why Valixon</span>
+        </span>
+        <h2>
+          <span class="th-only">ที่ปรึกษาคือแกนหลัก ไม่ใช่สินค้าที่เราขาย</span>
+          <span class="en-only">Advisors are the core, not the product we sell</span>
+        </h2>
+        <p>
+          <span class="th-only">คุณเก็บ 70% ของทุกครั้งที่คุย เลือกเวลาเองว่าว่างเมื่อไร ไม่มี quota ไม่มีค่าสมาชิก Valixon ทำการตลาดและจับคู่ลูกค้าให้ คุณแค่มาโผล่ตามเวลาที่จอง</span>
+          <span class="en-only">You keep 70% of every session. Set your own hours. No quotas. No membership fee. Valixon handles marketing, matching, and payments. You just show up at the time you set.</span>
+        </p>
+        <ul class="become-list">
+          <li>
+            <span class="become-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="th-only"><b>630 บาท</b> ต่อครั้ง (ก่อน VAT) เข้าบัญชีทุกวันที่ 1 ของเดือน</span>
+            <span class="en-only"><b>THB 630</b> per session before VAT, paid to your bank on the 1st of every month</span>
+          </li>
+          <li>
+            <span class="become-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="th-only">กำหนดเวลาว่างเองผ่าน Google Calendar ไม่ต้องตอบแชทเอง</span>
+            <span class="en-only">Set your own hours through Google Calendar. No chat admin to deal with.</span>
+          </li>
+          <li>
+            <span class="become-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="th-only">สรุปหลังคุยและ action items เขียนโดย AI ทีม Valixon ตรวจก่อนส่ง</span>
+            <span class="en-only">Post-session recap and action items drafted by AI, reviewed by Valixon before send.</span>
+          </li>
+          <li>
+            <span class="become-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="th-only">หน้าโปรไฟล์ติดอันดับบน Google สำหรับชื่อและความเชี่ยวชาญของคุณ</span>
+            <span class="en-only">Your profile ranks on Google for your name and specialty.</span>
+          </li>
+        </ul>
+        <a href="apply.html" class="btn btn-primary th-only">สมัครเป็นที่ปรึกษา</a>
+        <a href="apply.html" class="btn btn-primary en-only">Apply to be an advisor</a>
+      </div>
+      <div class="become-card" id="earnings">
+        <h3 class="th-only">ตัวอย่างรายได้ต่อเดือน</h3>
+        <h3 class="en-only">Monthly earnings example</h3>
+        <p class="lead-sub th-only">หากคุณรับคุย 3 ครั้งต่อสัปดาห์</p>
+        <p class="lead-sub en-only">If you take 3 sessions per week</p>
+        <div class="earn-row">
+          <span class="earn-lab th-only">ครั้งปรึกษาต่อเดือน</span>
+          <span class="earn-lab en-only">Sessions per month</span>
+          <span class="earn-val">12</span>
+        </div>
+        <div class="earn-row">
+          <span class="earn-lab th-only">รายได้ต่อครั้ง (ก่อน VAT)</span>
+          <span class="earn-lab en-only">Per session (before VAT)</span>
+          <span class="earn-val">฿630</span>
+        </div>
+        <div class="earn-row">
+          <span class="earn-lab th-only">รวมต่อเดือน</span>
+          <span class="earn-lab en-only">Monthly total</span>
+          <span class="earn-val hl">฿7,560</span>
+        </div>
+        <div class="earn-row">
+          <span class="earn-lab th-only">ถ้าคุยสัปดาห์ละ 5 ครั้ง</span>
+          <span class="earn-lab en-only">If 5 sessions per week</span>
+          <span class="earn-val hl">฿12,600</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="wrap">
+    <h2>
+      <span class="th-only">พร้อมแชร์ประสบการณ์กับทันตแพทย์รุ่นใหม่แล้วใช่ไหม?</span>
+      <span class="en-only">Ready to share what you've built with the next generation?</span>
+    </h2>
+    <p>
+      <span class="th-only">สมัครใช้เวลา 10 นาที ทีม Valixon ตรวจและนัดสัมภาษณ์ 15 นาที 1 ต่อ 1 หลังเซ็นสัญญา โปรไฟล์เปิดให้ลูกค้าจองทันที</span>
+      <span class="en-only">Takes 10 minutes to apply. Valixon reviews and schedules a 15 minute 1 on 1 interview. Once signed, your profile opens for client bookings.</span>
+    </p>
+    <div class="hero-ctas">
+      <a href="apply.html" class="btn btn-primary th-only">สมัครเป็นที่ปรึกษา</a>
+      <a href="apply.html" class="btn btn-primary en-only">Apply to be an advisor</a>
+      <a href="index.html" class="btn btn-light th-only">กลับหน้าหลัก</a>
+      <a href="index.html" class="btn btn-light en-only">Back to home</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark"><img src="assets/logo.jpg" alt="Valixon" onerror="this.style.display='none';" /></span>
+          Valixon Consult
+        </div>
+        <p class="footer-tag th-only">ตลาดกลางปรึกษาเฉพาะทางสำหรับทันตแพทย์และเจ้าของคลินิกในประเทศไทย ดำเนินงานโดย บริษัท วาลิกซอน จำกัด</p>
+        <p class="footer-tag en-only">The vertical consultation marketplace for Thailand's dental industry. Operated by Valixon Co., Ltd.</p>
+      </div>
+      <div class="footer-col">
+        <h5 class="th-only">สำหรับผู้ขอปรึกษา</h5>
+        <h5 class="en-only">For clients</h5>
+        <a href="signup.html" class="th-only">สมัครใช้งาน</a>
+        <a href="signup.html" class="en-only">Sign up</a>
+        <a href="index.html#categories" class="th-only">หัวข้อปรึกษา</a>
+        <a href="index.html#categories" class="en-only">Browse topics</a>
+        <a href="index.html#how" class="th-only">วิธีใช้งาน</a>
+        <a href="index.html#how" class="en-only">How it works</a>
+      </div>
+      <div class="footer-col">
+        <h5 class="th-only">สำหรับที่ปรึกษา</h5>
+        <h5 class="en-only">For advisors</h5>
+        <a href="advisors.html" class="th-only">รายละเอียดสำหรับที่ปรึกษา</a>
+        <a href="advisors.html" class="en-only">Advisor overview</a>
+        <a href="apply.html" class="th-only">สมัครเป็นที่ปรึกษา</a>
+        <a href="apply.html" class="en-only">Apply</a>
+        <a href="login.html" class="th-only">เข้าสู่ระบบ</a>
+        <a href="login.html" class="en-only">Log in</a>
+      </div>
+      <div class="footer-col">
+        <h5 class="th-only">บริษัท</h5>
+        <h5 class="en-only">Company</h5>
+        <a href="https://valixondental.com/" class="th-only">กลุ่มผลิตภัณฑ์ Valixon</a>
+        <a href="https://valixondental.com/" class="en-only">Valixon product family</a>
+        <a href="mailto:consult@valixondental.com">consult@valixondental.com</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="terms.html" class="th-only">เงื่อนไขการใช้งาน</a>
+        <a href="terms.html?lang=en" class="en-only">Terms of Service</a>
+        <a href="privacy.html" class="th-only">นโยบายความเป็นส่วนตัว PDPA</a>
+        <a href="privacy.html?lang=en" class="en-only">PDPA Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="th-only">&copy; 2026 บริษัท วาลิกซอน จำกัด สงวนลิขสิทธิ์</div>
+      <div class="en-only">&copy; 2026 Valixon Co., Ltd. All rights reserved.</div>
+      <div class="th-only">Bangkok, Thailand</div>
+      <div class="en-only">Bangkok, Thailand</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Language switcher
+  var langBtns = document.querySelectorAll('.lang-btn');
+  langBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = btn.getAttribute('data-lang');
+      document.body.className = lang;
+      document.documentElement.lang = lang;
+      langBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
