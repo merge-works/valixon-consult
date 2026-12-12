@@ -562,7 +562,7 @@
       [en?'Topics':'หัวข้อ', (user.expertise || []).map(function(t){ return (en && TOPICS[t]) ? TOPICS[t].en : (TOPICS[t] ? TOPICS[t].th : t); }).join(', ') || '—'],
       [en?'Languages':'ภาษา', user.languages || 'th-en'],
       [en?'Payout bank':'บัญชีรับเงิน', user.bank || '—'],
-      [en?'Earnings share':'ส่วนแบ่งรายได้', (en ? '70% · ฿630 per session, before VAT' : '70% · ฿630 ต่อครั้ง (ก่อน VAT)')]
+      [en?'Earnings share':'ส่วนแบ่งรายได้', (en ? '70% · ฿630 per session' : '70% · ฿630 ต่อครั้ง')]
     ];
     p.innerHTML = rows.map(function(r){
       return '<div class="profile-row"><span class="lab">' + r[0] + '</span><span class="val">' + r[1] + '</span></div>';
