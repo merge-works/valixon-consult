@@ -739,6 +739,36 @@
       } catch(err){}
     });
   }
+
+// Live advisor profiles from the Valixon sheet (only advisors set to "Live" by the team)
+(function(){
+  var FEED = 'https://script.google.com/macros/s/AKfycbxA1AGyxjFG1UAHV4jww7aLJXTZLTHllY55uUN9Epf-xLeznVvss5hK0tTxs_2lQ0qW/exec?feed=advisors';
+  var T_TH = {"new_clinic": "เปิดคลินิกแรก", "partner_conflict": "หุ้นส่วน", "marketing": "การตลาด", "team_hr": "ทีมและ HR", "finance_tax": "การเงินและภาษี", "ma_exit": "ซื้อขายกิจการ", "regulation": "อย. และกฎหมาย", "tech_ai": "เทคโนโลยีและ AI", "patient_lawsuit": "คดีคนไข้", "burnout_wellbeing": "สุขภาพใจ", "career_study": "เรียนต่อและทุน", "branding_social": "Personal branding"}, T_EN = {"new_clinic": "First clinic", "partner_conflict": "Partnerships", "marketing": "Marketing", "team_hr": "Team & HR", "finance_tax": "Finance & tax", "ma_exit": "Buy / sell", "regulation": "Regulation", "tech_ai": "Tech & AI", "patient_lawsuit": "Patient lawsuits", "burnout_wellbeing": "Wellbeing", "career_study": "Study & career", "branding_social": "Personal branding"};
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var grid = document.querySelector('#advisors .adv-grid');
+  if (!grid || !window.fetch) return;
+  fetch(FEED).then(function(r){ return r.json(); }).then(function(d){
+    var list = (d && d.advisors) || [];
+    if (!list.length) return;
+    grid.classList.remove('adv-grid-solo');
+    grid.innerHTML = list.slice(0, 6).map(function(a){
+      var photo = /^data:image\//.test(a.photo) ? '<img src="' + a.photo + '" alt="' + esc(a.name) + '" />' : esc((a.name || 'V').charAt(0));
+      var tags = (a.topics || []).slice(0, 4).map(function(t){ return T_TH[t] ? '<span class="adv-exp-tag"><span class="th-only">' + T_TH[t] + '</span><span class="en-only">' + T_EN[t] + '</span></span>' : ''; }).join('');
+      var badges = (a.donates ? '<span class="adv-badge soft"><span class="th-only">บริจาคค่าตอบแทน</span><span class="en-only">Donates fee</span></span>' : '') +
+        (a.mbti ? '<span class="adv-badge soft">' + esc(a.mbti) + '</span>' : '');
+      var href = /^https:\/\//.test(a.calendar_url) ? esc(a.calendar_url) : 'signup.html';
+      var tgt = /^https:\/\//.test(a.calendar_url) ? ' target="_blank" rel="noopener"' : '';
+      return '<div class="adv-card"><div class="adv-photo">' + photo + '</div>' +
+        (badges ? '<div class="adv-badge-row">' + badges + '</div>' : '') +
+        '<h4>' + esc(a.name) + '</h4><div class="adv-role">' + esc(a.role) + '</div>' +
+        '<p class="adv-bio">' + esc(String(a.bio || '').slice(0, 220)) + (String(a.bio || '').length > 220 ? '…' : '') + '</p>' +
+        '<div class="adv-expertise">' + tags + '</div>' +
+        '<div class="adv-meta"><span><b>฿' + esc(a.rate) + '</b> / 30 <span class="th-only">นาที</span><span class="en-only">min</span></span>' +
+        (a.years ? '<span><b>' + esc(a.years) + '</b> <span class="th-only">ปี</span><span class="en-only">yrs</span></span>' : '') + '</div>' +
+        '<a class="btn btn-primary adv-book-btn" href="' + href + '"' + tgt + '><span class="th-only">จองคุย</span><span class="en-only">Book</span></a></div>';
+    }).join('');
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>

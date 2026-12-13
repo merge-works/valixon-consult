@@ -395,7 +395,9 @@
     role_th:'Wellness & Lifestyle Dentist · พาร์ตเนอร์ Valixon', role_en:'Wellness & Lifestyle Dentist · Partner, Valixon',
     expertise:['wellness','new_clinic','marketing'], photo:'assets/kook-1.jpg'
   };
-  var ADVISORS = []; // profiles go live after interview and calendar setup
+  var ADVISORS = []; // filled from the live feed: only advisors the team has set to "Live"
+  var FEED = 'https://script.google.com/macros/s/AKfycbxA1AGyxjFG1UAHV4jww7aLJXTZLTHllY55uUN9Epf-xLeznVvss5hK0tTxs_2lQ0qW/exec?feed=advisors';
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
   // Load session
   var session, user;
@@ -488,20 +490,25 @@
     document.getElementById('c-urg').textContent = URGENCY[user.urgency] ? URGENCY[user.urgency].th : '—';
     document.getElementById('c-budget').textContent = BUDGETS[user.budget] || '—';
 
-    // Advisor picks (match by expertise overlap)
+    renderPicks();
+  }
+
+  function renderPicks(){
+    var en = document.body.classList.contains('en');
+    // Advisor picks: top 3 by topic overlap
     var picks = ADVISORS.map(function(a){
       var overlap = (user.focus_topics || []).filter(function(t){ return a.expertise.indexOf(t) !== -1; }).length;
       return { a: a, score: overlap };
-    }).sort(function(x,y){ return y.score - x.score; });
+    }).filter(function(p){ return p.score > 0; }).sort(function(x,y){ return y.score - x.score; }).slice(0, 3);
 
     document.getElementById('c-picks').innerHTML = picks.map(function(p){
       var a = p.a;
       var topicArg = (user.focus_topics && user.focus_topics[0]) || 'wellness';
       return '<div class="pick-card">' +
-        '<div class="pick-avatar"><img src="' + a.photo + '" alt="' + a.name_en + '" onerror="this.parentElement.innerHTML=\'K\';" /></div>' +
-        '<div class="pick-body"><div class="pick-name">' + (en ? a.name_en : a.name_th) + '</div>' +
-        '<div class="pick-role">' + (en ? a.role_en : a.role_th) + '</div></div>' +
-        '<div class="pick-cta"><a class="btn btn-primary" href="book.html?topic=' + topicArg + '&advisor=' + a.id + '" style="padding:8px 14px;font-size:12.5px;">' +
+        '<div class="pick-avatar">' + (/^data:image\//.test(a.photo) ? '<img src="' + a.photo + '" alt="" />' : esc((a.name_th || 'V').charAt(0))) + '</div>' +
+        '<div class="pick-body"><div class="pick-name">' + esc(en ? a.name_en : a.name_th) + '</div>' +
+        '<div class="pick-role">' + esc(en ? a.role_en : a.role_th) + '</div></div>' +
+        '<div class="pick-cta"><a class="btn btn-primary" href="' + (a.calendar_url ? esc(a.calendar_url) + '" target="_blank" rel="noopener' : 'book.html?topic=' + encodeURIComponent(topicArg) + '&advisor=' + encodeURIComponent(a.id)) + '" style="padding:8px 14px;font-size:12.5px;">' +
         (en ? 'Book' : 'จองคุย') + '</a></div>' +
       '</div>';
     }).join('') || ('<div class="pick-card"><div class="pick-body"><div class="pick-name">' +
@@ -575,7 +582,15 @@
   // Render by role
   if (session && user){
     if (session.role === 'advisor'){ renderAdvisorView(); }
-    else { renderClientView(); }
+    else {
+      renderClientView();
+      if (window.fetch) fetch(FEED).then(function(r){ return r.json(); }).then(function(d){
+        ADVISORS = ((d && d.advisors) || []).map(function(a){
+          return { id:a.id, name_th:a.name, name_en:a.name, role_th:a.role, role_en:a.role, expertise:a.topics || [], photo:a.photo, calendar_url: /^https:\/\//.test(a.calendar_url) ? a.calendar_url : '' };
+        });
+        renderPicks();
+      }).catch(function(){});
+    }
   }
 </script>
 </body>
