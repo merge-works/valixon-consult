@@ -232,7 +232,7 @@
         <div class="step-title th-only">สัมภาษณ์กับทีม Valixon</div>
         <div class="step-title en-only">Interview with the Valixon team</div>
         <div class="step-sub th-only">15 นาที 1 ต่อ 1 ผ่าน Zoom ทำความรู้จักและคุยแนวทาง</div>
-        <div class="step-sub en-only">15 min 1 on 1 on Zoom — introductions and approach</div>
+        <div class="step-sub en-only">15 min 1 on 1 on Zoom: introductions and approach</div>
       </div>
     </div>
     <div class="step-item">
@@ -396,7 +396,9 @@
       <div class="field">
         <label class="th-only">ตำแหน่ง / บทบาทปัจจุบัน <span class="req">*</span></label>
         <label class="en-only">Current role <span class="req">*</span></label>
-        <input type="text" name="current_role" required placeholder="เจ้าของคลินิกทันตกรรม ABC" />
+        <input type="text" name="current_role" required placeholder="เช่น ทันตแพทย์ รพ. / หุ้นส่วนคลินิก / เจ้าของคลินิก" />
+        <span class="hint th-only">ไม่จำเป็นต้องเป็นเจ้าของคลินิก ทุกบทบาทในวงการทันตกรรมสมัครได้</span>
+        <span class="hint en-only">You don't need to own a clinic. Any role in or around dentistry is welcome.</span>
       </div>
       <div class="field">
         <label class="th-only">ปีประสบการณ์รวมในวงการทันตกรรม <span class="req">*</span></label>
@@ -676,6 +678,7 @@
       <div class="check-item"><input type="radio" id="h4" name="heard_from" value="search" /><label for="h4"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ค้นหาใน Google</span><span class="en-only">Google search</span></span></label></div>
       <div class="check-item"><input type="radio" id="h5" name="heard_from" value="event" /><label for="h5"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">งานสัมมนาหรืออีเวนต์</span><span class="en-only">Event or seminar</span></span></label></div>
       <div class="check-item"><input type="radio" id="h6" name="heard_from" value="referral" /><label for="h6"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">มีคนแนะนำมา</span><span class="en-only">I was referred by someone</span></span></label></div>
+      <div class="check-item"><input type="radio" id="h8" name="heard_from" value="team_invite" /><label for="h8"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ทีม Valixon เชิญมา</span><span class="en-only">Invited by the Valixon team</span></span></label></div>
       <div class="check-item"><input type="radio" id="h7" name="heard_from" value="other" /><label for="h7"><span class="check-box" style="border-radius:50%;"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">อื่น ๆ</span><span class="en-only">Other</span></span></label></div>
     </div>
 
@@ -685,6 +688,19 @@
       <input type="text" name="referred_by" maxlength="120" placeholder="ชื่อ นามสกุล / Full name" />
       <span class="hint th-only">ใส่ชื่อจริงและนามสกุลของคนที่แนะนำ</span>
       <span class="hint en-only">Their first and last name.</span>
+    </div>
+
+    <div class="field" id="team-invite-field" style="display:none;margin-top:18px;">
+      <label class="th-only">ใครในทีม Valixon เชิญคุณมา <span class="req">*</span></label>
+      <label class="en-only">Who on the Valixon team invited you? <span class="req">*</span></label>
+      <select name="invited_by">
+        <option value="">เลือกชื่อ / Choose a name</option>
+        <option value="Nitikan">Nitikan</option>
+        <option value="Dr. Kook">หมอกุ๊ก (Dr. Kook)</option>
+        <option value="Shian">Shian</option>
+        <option value="Maple">Maple</option>
+        <option value="Trisha">Trisha</option>
+      </select>
     </div>
 
     <div class="field" id="heard-other-field" style="display:none;margin-top:18px;">
@@ -851,6 +867,14 @@
       refInput.focus();
       return;
     }
+    var invSel = form.querySelector('[name=invited_by]');
+    if (heard.value === 'team_invite' && !invSel.value){
+      alert(document.body.classList.contains('en')
+        ? 'Please choose who on the Valixon team invited you.'
+        : 'กรุณาเลือกชื่อคนในทีม Valixon ที่เชิญคุณมา');
+      invSel.focus();
+      return;
+    }
     // Build advisor record
     var data = {};
     new FormData(form).forEach(function(v,k){
@@ -871,6 +895,8 @@
     if (data.donation_choice === 'all') data.donation_pct = '100';
     if (PHOTO_DATA){ data.photo_data = PHOTO_DATA; data.photo_name = PHOTO_NAME; }
     if (data.heard_from !== 'referral') delete data.referred_by;
+    if (data.heard_from === 'team_invite' && data.invited_by) data.referred_by = 'ทีม Valixon: ' + data.invited_by;
+    delete data.invited_by;
     if (data.heard_from !== 'other') delete data.heard_from_other;
     data.role = 'advisor';
     data.status = 'pending';
@@ -916,10 +942,12 @@
   // Show referral name / "other" field for the chosen source
   var refField = document.getElementById('referral-field');
   var otherField = document.getElementById('heard-other-field');
+  var teamField = document.getElementById('team-invite-field');
   document.querySelectorAll('[name=heard_from]').forEach(function(r){
     r.addEventListener('change', function(){
       refField.style.display = r.value === 'referral' ? '' : 'none';
       otherField.style.display = r.value === 'other' ? '' : 'none';
+      teamField.style.display = r.value === 'team_invite' ? '' : 'none';
       if (r.value === 'referral') refField.querySelector('input').focus();
     });
   });
