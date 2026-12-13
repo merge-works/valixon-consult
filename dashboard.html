@@ -367,7 +367,9 @@
     wellness: {th:'Wellness & Lifestyle Dentistry', en:'Wellness & Lifestyle Dentistry'},
     tech_ai: {th:'เทคโนโลยีและ AI ในคลินิก', en:'Tech & AI in the clinic'},
     patient_lawsuit: {th:'ถูกคนไข้ฟ้องร้องคลินิก / สถานพยาบาล', en:'Patient complaints and lawsuits'},
-    burnout_wellbeing: {th:'สุขภาพใจสมดุล ชีวิต และจิตวิทยาการทำงาน', en:'Mental wellbeing, life balance and work psychology'}
+    burnout_wellbeing: {th:'สุขภาพใจสมดุล ชีวิต และจิตวิทยาการทำงาน', en:'Mental wellbeing, life balance and work psychology'},
+    career_study: {th:'เรียนต่อ ย้ายที่ทำงาน และขอทุนเรียนต่อ', en:'Further study, changing jobs and scholarships'},
+    branding_social: {th:'Personal branding และโซเชียลมีเดีย', en:'Personal branding and social media'}
   };
   var ROLES = {
     new_grad: {th:'ทันตแพทย์เพิ่งจบ', en:'New grad dentist'},
@@ -393,7 +395,7 @@
     role_th:'Wellness & Lifestyle Dentist · พาร์ตเนอร์ Valixon', role_en:'Wellness & Lifestyle Dentist · Partner, Valixon',
     expertise:['wellness','new_clinic','marketing'], photo:'assets/kook-1.jpg'
   };
-  var ADVISORS = [KOOK];
+  var ADVISORS = []; // profiles go live after interview and calendar setup
 
   // Load session
   var session, user;
@@ -502,7 +504,9 @@
         '<div class="pick-cta"><a class="btn btn-primary" href="book.html?topic=' + topicArg + '&advisor=' + a.id + '" style="padding:8px 14px;font-size:12.5px;">' +
         (en ? 'Book' : 'จองคุย') + '</a></div>' +
       '</div>';
-    }).join('');
+    }).join('') || ('<div class="pick-card"><div class="pick-body"><div class="pick-name">' +
+      (en ? 'Valixon is matching an advisor for you' : 'ทีม Valixon กำลังจับคู่ที่ปรึกษาให้คุณ') + '</div><div class="pick-role">' +
+      (en ? 'We will email and Line you within 2 business days.' : 'เราจะติดต่อทางอีเมลและ Line ภายใน 2 วันทำการ') + '</div></div></div>');
   }
 
   function renderAdvisorView(){

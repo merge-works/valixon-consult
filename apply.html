@@ -72,6 +72,10 @@
   /* FORM */
   .form-card{background:#fff;border-radius:22px;padding:40px;margin-bottom:60px;box-shadow:var(--shadow-sm);border:1px solid var(--line);}
   .form-section{padding:26px 0;border-top:1px solid var(--line);}
+  .photo-pick{display:flex;align-items:center;gap:14px;}
+  .photo-prev{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .photo-prev svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;}
+  .photo-prev img{width:100%;height:100%;object-fit:cover;}
   .form-section:first-of-type{border-top:none;padding-top:0;}
   .section-head{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
   .section-num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;}
@@ -435,6 +439,44 @@
         <input type="url" name="social_url" placeholder="https://linkedin.com/in/..." />
       </div>
     </div>
+    <div class="row">
+      <div class="field">
+        <label class="th-only">รูปโปรไฟล์</label>
+        <label class="en-only">Profile photo</label>
+        <div class="photo-pick">
+          <div class="photo-prev" id="photo-prev"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+          <input type="file" name="photo" id="photo-input" accept="image/jpeg,image/png,image/webp" />
+        </div>
+        <span class="hint th-only">รูปหน้าตรง พื้นหลังเรียบ ลูกค้าจะเห็นรูปนี้บนโปรไฟล์ของคุณ</span>
+        <span class="hint en-only">A clear face photo on a plain background. Clients see it on your profile.</span>
+      </div>
+      <div class="field">
+        <label class="th-only">บุคลิกภาพ MBTI (ไม่บังคับ)</label>
+        <label class="en-only">MBTI personality type (optional)</label>
+        <select name="mbti">
+          <option value="">ไม่ระบุ / Prefer not to say</option>
+          <option>INTJ</option>
+          <option>INTP</option>
+          <option>ENTJ</option>
+          <option>ENTP</option>
+          <option>INFJ</option>
+          <option>INFP</option>
+          <option>ENFJ</option>
+          <option>ENFP</option>
+          <option>ISTJ</option>
+          <option>ISFJ</option>
+          <option>ESTJ</option>
+          <option>ESFJ</option>
+          <option>ISTP</option>
+          <option>ISFP</option>
+          <option>ESTP</option>
+          <option>ESFP</option>
+          <option value="unknown">ยังไม่เคยทำแบบทดสอบ / Not sure</option>
+        </select>
+        <span class="hint th-only">ช่วยจับคู่สไตล์การคุยกับลูกค้า ทำแบบทดสอบฟรีได้ที่ <a href="https://www.16personalities.com/th" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">16personalities</a></span>
+        <span class="hint en-only">Helps us match conversation styles. Free test at <a href="https://www.16personalities.com" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">16personalities</a></span>
+      </div>
+    </div>
   </div>
 
   <!-- 3. EXPERTISE -->
@@ -457,6 +499,8 @@
       <div class="check-item"><input type="checkbox" id="ex8" name="expertise" value="tech_ai" /><label for="ex8"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เทคโนโลยีและ AI ในคลินิก</span><span class="en-only">Tech and AI in the clinic</span></span></label></div>
       <div class="check-item"><input type="checkbox" id="ex9" name="expertise" value="patient_lawsuit" /><label for="ex9"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">ด้านกฎหมายและการถูกคนไข้ฟ้องร้องคลินิก / สถานพยาบาล</span><span class="en-only">Legal matters and patient complaints / lawsuits</span></span></label></div>
       <div class="check-item"><input type="checkbox" id="ex11" name="expertise" value="burnout_wellbeing" /><label for="ex11"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">สุขภาพใจสมดุล ชีวิต และจิตวิทยาการทำงาน</span><span class="en-only">Mental wellbeing, life balance and work psychology</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex12" name="expertise" value="career_study" /><label for="ex12"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">เรียนต่อ ย้ายที่ทำงาน และขอทุนเรียนต่อ</span><span class="en-only">Further study, changing jobs and scholarships</span></span></label></div>
+      <div class="check-item"><input type="checkbox" id="ex13" name="expertise" value="branding_social" /><label for="ex13"><span class="check-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><span class="th-only">Personal branding และโซเชียลมีเดีย</span><span class="en-only">Personal branding and social media</span></span></label></div>
     </div>
 
     <div class="row row-full" style="margin-top:28px;">
@@ -551,6 +595,40 @@
     </div>
     <p class="section-desc th-only">เราโอนให้บัญชีของคุณทุกวันที่ 1 ของเดือน ค่าธรรมเนียมโอนรวมอยู่ในส่วนของ Valixon แล้ว คุณได้ 70% เต็มจากราคาที่ตั้งไว้ต่อครั้ง</p>
     <p class="section-desc en-only">We transfer on the 1st of each month. Transfer fees are covered by Valixon. You receive 70% of your chosen rate per session.</p>
+
+    <div class="row row-full">
+      <div class="field">
+        <label class="th-only">ส่วนแบ่ง 70% ของคุณ <span class="req">*</span></label>
+        <label class="en-only">Your 70% share <span class="req">*</span></label>
+        <select name="donation_choice" id="donation-choice" required>
+          <option value="keep">รับเองทั้งหมด / Keep all of it</option>
+          <option value="part">บริจาคบางส่วน / Donate part of it</option>
+          <option value="all">บริจาคทั้งหมด / Donate all of it</option>
+        </select>
+        <span class="hint th-only">ส่งต่อเป็นทุนการศึกษานักศึกษาทันตแพทย์ หรือสร้างห้องทันตกรรมในโรงพยาบาล เปลี่ยนได้ทุกเมื่อ <a href="advisors.html#give-back" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">ดูรายละเอียด</a></span>
+        <span class="hint en-only">Give it to dental student scholarships or hospital dental rooms. You can change this anytime. <a href="advisors.html#give-back" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">How it works</a></span>
+      </div>
+    </div>
+    <div class="row" id="donation-detail" style="display:none;">
+      <div class="field" id="donation-pct-field">
+        <label class="th-only">บริจาคกี่เปอร์เซ็นต์ของส่วนแบ่ง</label>
+        <label class="en-only">Share of your fee to donate</label>
+        <select name="donation_pct">
+          <option value="25">25%</option>
+          <option value="50" selected>50%</option>
+          <option value="75">75%</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="th-only">โครงการที่ต้องการบริจาค</label>
+        <label class="en-only">Project to support</label>
+        <select name="donation_to">
+          <option value="scholarship">ทุนการศึกษานักศึกษาทันตแพทย์ / Dental student scholarships</option>
+          <option value="hospital_room">สร้างห้องทันตกรรมในโรงพยาบาล / Hospital dental rooms</option>
+          <option value="either">ให้ Valixon เลือกตามความจำเป็น / Wherever it is needed most</option>
+        </select>
+      </div>
+    </div>
 
     <div class="row">
       <div class="field">
@@ -690,6 +768,49 @@
     });
   });
 
+  // Profile photo: shrink to 640px JPEG in the browser before sending
+  var PHOTO_DATA = '', PHOTO_NAME = '';
+  (function(){
+    var input = document.getElementById('photo-input');
+    if (!input) return;
+    input.addEventListener('change', function(){
+      PHOTO_DATA = ''; PHOTO_NAME = '';
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (!/^image\//.test(f.type) || f.size > 15 * 1024 * 1024){
+        alert(document.body.classList.contains('en') ? 'Please choose a JPG or PNG image under 15 MB.' : 'กรุณาเลือกรูป JPG หรือ PNG ขนาดไม่เกิน 15 MB');
+        input.value = ''; return;
+      }
+      var img = new Image();
+      img.onload = function(){
+        var max = 640, w = img.width, h = img.height, r = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(h * r);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        PHOTO_DATA = c.toDataURL('image/jpeg', 0.85);
+        PHOTO_NAME = f.name;
+        document.getElementById('photo-prev').innerHTML = '<img src="' + PHOTO_DATA + '" alt="" />';
+        URL.revokeObjectURL(img.src);
+      };
+      img.src = URL.createObjectURL(f);
+    });
+  })();
+
+  // Donation choice: show details, and bank details are not needed when donating everything
+  (function(){
+    var sel = document.getElementById('donation-choice');
+    if (!sel) return;
+    function sync(){
+      var v = sel.value;
+      document.getElementById('donation-detail').style.display = (v === 'keep') ? 'none' : '';
+      document.getElementById('donation-pct-field').style.display = (v === 'part') ? '' : 'none';
+      ['bank', 'account_name'].forEach(function(n){
+        var el = document.querySelector('[name=' + n + ']');
+        if (el) el.required = (v !== 'all');
+      });
+    }
+    sel.addEventListener('change', sync); sync();
+  })();
+
   var LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxA1AGyxjFG1UAHV4jww7aLJXTZLTHllY55uUN9Epf-xLeznVvss5hK0tTxs_2lQ0qW/exec';
 
   // Form submit
@@ -733,7 +854,7 @@
     // Build advisor record
     var data = {};
     new FormData(form).forEach(function(v,k){
-      if (k === 'password' || k === 'password_confirm') return;
+      if (k === 'password' || k === 'password_confirm' || k === 'photo') return;
       if (k === 'expertise'){
         data.expertise = data.expertise || [];
         data.expertise.push(v);
@@ -746,6 +867,9 @@
       }
       if (data[k]){ data[k] = [].concat(data[k], v); } else { data[k] = v; }
     });
+    if (data.donation_choice === 'keep'){ delete data.donation_pct; delete data.donation_to; }
+    if (data.donation_choice === 'all') data.donation_pct = '100';
+    if (PHOTO_DATA){ data.photo_data = PHOTO_DATA; data.photo_name = PHOTO_NAME; }
     if (data.heard_from !== 'referral') delete data.referred_by;
     if (data.heard_from !== 'other') delete data.heard_from_other;
     data.role = 'advisor';

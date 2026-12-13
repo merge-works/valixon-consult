@@ -88,6 +88,20 @@
   .split-box.navy .split-lab{color:#C4D2E0;}
 
   /* BECOME / BENEFITS */
+  .give-sec{background:#F6F9FB;padding:84px 0;}
+  .give-head{max-width:760px;margin:0 auto 34px;text-align:center;}
+  .give-kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+  .give-head h2{font-size:32px;line-height:1.35;color:var(--navy);margin-bottom:14px;}
+  .give-head p{color:var(--muted);font-size:16.5px;line-height:1.8;}
+  .give-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto;}
+  .give-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:28px 26px;}
+  .give-card h3{font-size:19px;color:var(--navy);margin:12px 0 8px;}
+  .give-card p{color:var(--muted);font-size:15px;line-height:1.7;}
+  .give-ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--teal));display:flex;align-items:center;justify-content:center;}
+  .give-ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .give-steps{max-width:860px;margin:26px auto 0;padding-left:22px;color:var(--navy);font-size:15px;line-height:1.8;}
+  .give-steps li{margin-bottom:8px;}
+  @media (max-width:760px){.give-grid{grid-template-columns:1fr;}.give-head h2{font-size:26px;}}
   .become-sec{background:radial-gradient(700px 400px at 30% 40%,rgba(169,43,76,.20),transparent),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:92px 0;}
   .become-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
   .become-grid h2{color:#fff;font-size:34px;line-height:1.35;margin-bottom:18px;letter-spacing:-.3px;}
@@ -277,6 +291,11 @@
             <span class="th-only"><b>ไม่ต้องจัดการเอง</b> Valixon ดูแลการจอง ปฏิทิน การจับคู่ และ AI summary หลังคุยให้ คุณแค่มาคุยเวลาที่สะดวก</span>
             <span class="en-only"><b>We handle the operations.</b> Valixon takes care of bookings, the calendar, matching, and the AI-drafted recap. You just show up at the time you set.</span>
           </li>
+          <li>
+            <span class="become-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+            <span class="th-only"><b>เลือกบริจาคค่าตอบแทนได้</b> ส่งส่วนแบ่งของคุณเป็นทุนการศึกษานักศึกษาทันตแพทย์ หรือสร้างห้องทันตกรรมในโรงพยาบาล <a href="#give-back" style="color:#fff;text-decoration:underline;">ดูรายละเอียด</a></span>
+            <span class="en-only"><b>Donate your fee if you wish.</b> Send your share to dental student scholarships or hospital dental rooms. <a href="#give-back" style="color:#fff;text-decoration:underline;">See how</a></span>
+          </li>
         </ul>
         <a href="apply.html" class="btn btn-primary th-only">สมัครเป็นที่ปรึกษา</a>
         <a href="apply.html" class="btn btn-primary en-only">Apply to be an advisor</a>
@@ -307,6 +326,49 @@
           <span class="earn-val">฿7,560 / เดือน</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIVE BACK -->
+<section class="section give-sec" id="give-back">
+  <div class="wrap">
+    <div class="give-head">
+      <span class="give-kicker th-only">ส่งต่อคุณค่า</span>
+      <span class="give-kicker en-only">Give it forward</span>
+      <h2>
+        <span class="th-only">ให้คำปรึกษา แล้วเปลี่ยนค่าตอบแทนเป็นทุนให้วงการ</span>
+        <span class="en-only">Advise, then turn your fee into funding for the profession</span>
+      </h2>
+      <p>
+        <span class="th-only">ที่ปรึกษาที่อยากสร้างคุณค่ามากกว่ารายได้ เลือกบริจาคส่วนแบ่ง 70% ของตัวเองได้ทั้งหมดหรือบางส่วน Valixon โอนเงินส่วนนั้นเข้าโครงการโดยตรงทุกวันที่ 1 ของเดือน และส่งหลักฐานการโอนให้คุณทุกเดือน</span>
+        <span class="en-only">Advisors who want to create value beyond income can donate all or part of their 70% share. Valixon transfers that amount straight to the project on the 1st of each month and sends you proof of every transfer.</span>
+      </p>
+    </div>
+    <div class="give-grid">
+      <div class="give-card">
+        <div class="give-ic"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <h3 class="th-only">ทุนการศึกษานักศึกษาทันตแพทย์</h3>
+        <h3 class="en-only">Dental student scholarships</h3>
+        <p class="th-only">ช่วยนักศึกษาทันตแพทย์ที่ขาดทุนทรัพย์ให้เรียนจบและเข้าสู่วิชาชีพ</p>
+        <p class="en-only">Help dental students who need financial support finish their studies and enter the profession.</p>
+      </div>
+      <div class="give-card">
+        <div class="give-ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M10 21v-5h4v5M12 8v4M10 10h4"/></svg></div>
+        <h3 class="th-only">สร้างห้องทันตกรรมในโรงพยาบาล</h3>
+        <h3 class="en-only">Building hospital dental rooms</h3>
+        <p class="th-only">ร่วมสร้างและปรับปรุงห้องทันตกรรมในโรงพยาบาลที่ขาดแคลน ให้คนไข้เข้าถึงการรักษาได้มากขึ้น</p>
+        <p class="en-only">Help build and upgrade dental rooms in hospitals that lack them, so more patients can get care.</p>
+      </div>
+    </div>
+    <ol class="give-steps">
+      <li><span class="th-only">เลือกในใบสมัครว่าจะรับเอง บริจาคบางส่วน หรือบริจาคทั้งหมด และเลือกโครงการ เปลี่ยนได้ทุกเมื่อโดยแจ้งทีม Valixon</span><span class="en-only">Choose in your application whether to keep it, donate part, or donate all, and pick a project. Change it anytime by telling the Valixon team.</span></li>
+      <li><span class="th-only">ค่าธรรมเนียมแพลตฟอร์ม 30% และราคาที่ลูกค้าจ่ายเท่าเดิม ส่วนที่บริจาคมาจากส่วนแบ่งของคุณเท่านั้น</span><span class="en-only">The 30% platform fee and the client's price stay the same. The donation comes only from your share.</span></li>
+      <li><span class="th-only">โปรไฟล์ของคุณแสดงว่าคุณบริจาคค่าตอบแทนให้โครงการใด ลูกค้าจะเห็นว่าการปรึกษาครั้งนี้ช่วยวงการด้วย</span><span class="en-only">Your profile shows which project you give to, so clients see their session also helps the profession.</span></li>
+    </ol>
+    <div style="text-align:center;margin-top:26px;">
+      <a href="apply.html" class="btn btn-primary th-only">สมัครเป็นที่ปรึกษา</a>
+      <a href="apply.html" class="btn btn-primary en-only">Apply to be an advisor</a>
     </div>
   </div>
 </section>

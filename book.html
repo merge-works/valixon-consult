@@ -182,26 +182,20 @@
   <!-- ADVISOR SIDE -->
   <div class="adv">
     <div class="adv-head">
-      <div class="adv-photo"><img src="assets/kook-1.jpg" alt="Dr. Kook" onerror="this.parentElement.innerHTML='K';" /></div>
+      <div class="adv-photo">V</div>
       <div class="adv-info">
         <div class="adv-badges">
-          <span class="adv-badge th-only">พาร์ตเนอร์ที่ Valixon</span>
-          <span class="adv-badge en-only">Partner at Valixon</span>
-          <span class="adv-badge soft">Wellness &amp; Lifestyle</span>
+          <span class="adv-badge th-only">จับคู่โดยทีม Valixon</span>
+          <span class="adv-badge en-only">Matched by Valixon</span>
         </div>
-        <h2 class="th-only">ทพญ.นิษฐกานต์ เดชครุธ (หมอกุ๊ก)</h2>
-        <h2 class="en-only">Dr. Nitthakarn Detkhrut (Kook)</h2>
-        <div class="role th-only">Wellness &amp; Lifestyle Dentist · 14 ปี</div>
-        <div class="role en-only">Wellness &amp; Lifestyle Dentist · 14 years</div>
+        <h2 class="th-only">ที่ปรึกษาที่ตรงกับหัวข้อของคุณ</h2>
+        <h2 class="en-only">An advisor matched to your topic</h2>
+        <div class="role th-only">ผ่านการสัมภาษณ์และยืนยันตัวตนแล้ว</div>
+        <div class="role en-only">Interviewed and identity-checked</div>
       </div>
     </div>
-    <p class="adv-bio th-only">เชี่ยวชาญด้าน Wellness Dentistry และ Lifestyle Dentistry การออกแบบคลินิกที่เน้นประสบการณ์คนไข้ระดับพรีเมียม การวางแผนรักษาแบบองค์รวม และการสร้างคลินิกให้เป็นแบรนด์ไลฟ์สไตล์ พาร์ตเนอร์ร่วมก่อตั้ง Valixon ดูแลด้านมาตรฐานทางคลินิก</p>
-    <p class="adv-bio en-only">Specialist in Wellness and Lifestyle Dentistry: premium patient-experience clinic design, holistic treatment planning, and building clinics as lifestyle brands. Co-founding Partner at Valixon, overseeing clinical standards.</p>
-    <div class="adv-meta">
-      <div><b>120+</b> <span class="th-only">ครั้งปรึกษา</span><span class="en-only">sessions</span></div>
-      <div><b>4.9</b> <span class="th-only">คะแนน</span><span class="en-only">rating</span></div>
-      <div><b class="th-only">ไทย / อังกฤษ</b><b class="en-only">Thai / English</b></div>
-    </div>
+    <p class="adv-bio th-only">เลือกวันและเวลาที่สะดวก ทีม Valixon จะจับคู่ที่ปรึกษาที่เคยเจอเรื่องเดียวกับคุณ และยืนยันชื่อที่ปรึกษาทางอีเมลและ Line ก่อนถึงเวลานัด</p>
+    <p class="adv-bio en-only">Pick a day and time that suits you. Valixon matches you with an advisor who has faced the same situation, and confirms their name by email and Line before the session.</p>
   </div>
 
   <!-- BOOKING PANEL -->
@@ -318,7 +312,9 @@
     wellness: {th:'Wellness & Lifestyle Dentistry', en:'Wellness & Lifestyle Dentistry'},
     tech_ai: {th:'เทคโนโลยีและ AI ในคลินิก', en:'Tech & AI in the clinic'},
     patient_lawsuit: {th:'ถูกคนไข้ฟ้องร้องคลินิก / สถานพยาบาล', en:'Patient complaints and lawsuits'},
-    burnout_wellbeing: {th:'สุขภาพใจสมดุล ชีวิต และจิตวิทยาการทำงาน', en:'Mental wellbeing, life balance and work psychology'}
+    burnout_wellbeing: {th:'สุขภาพใจสมดุล ชีวิต และจิตวิทยาการทำงาน', en:'Mental wellbeing, life balance and work psychology'},
+    career_study: {th:'เรียนต่อ ย้ายที่ทำงาน และขอทุนเรียนต่อ', en:'Further study, changing jobs and scholarships'},
+    branding_social: {th:'Personal branding และโซเชียลมีเดีย', en:'Personal branding and social media'}
   };
 
   // Read ?topic=&advisor=
@@ -449,8 +445,8 @@
       id: 'b_' + Date.now().toString(36),
       client_email: email,
       client_name: (document.getElementById('c-fn').value + ' ' + document.getElementById('c-ln').value).trim(),
-      advisor_id: 'kook',
-      advisor_name: 'Dr. Nitthakarn Detkhrut (Kook)',
+      advisor_id: 'match',
+      advisor_name: 'Matched by Valixon',
       topic: topic,
       date: selectedDate,
       time: selectedTime,
@@ -466,7 +462,7 @@
 
     // Success
     var detail = '<b>' + (en ? TOPICS[topic].en : TOPICS[topic].th) + '</b><br>' +
-                 (en ? 'with Dr. Nitthakarn Detkhrut (Kook)' : 'กับ ทพญ.นิษฐกานต์ เดชครุธ (หมอกุ๊ก)') + '<br>' +
+                 (en ? 'Valixon will confirm your advisor by email and Line' : 'ทีม Valixon จะยืนยันชื่อที่ปรึกษาทางอีเมลและ Line') + '<br>' +
                  selectedDate + ' · ' + selectedTime + '<br>' +
                  (en ? 'Paid: ฿900' : 'ชำระ: ฿900');
     document.getElementById('success-detail').innerHTML = detail;
