@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Valixon Consult · สมัครเป็นที่ปรึกษา</title>
-<meta name="description" content="สมัครเป็นที่ปรึกษาบน Valixon Consult รับ 70% ของค่าปรึกษาทุกครั้ง กำหนดเวลาเอง ไม่มีค่าสมาชิก" />
+<meta name="description" content="สมัครเป็นที่ปรึกษาบน Valixon Consult ตั้งราคาและเวลาเอง ค่าธรรมเนียมแพลตฟอร์ม 30% ไม่มีค่าสมาชิก" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230C2943'/%3E%3Cpath d='M20 18h7l5 16 5-16h7L34 46h-4z' fill='%238F1D3D'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -197,8 +197,8 @@
   <div class="deal-strip">
     <span class="deal-chip th-only">เริ่มต้นจาก 900 บาท / 30 นาที</span>
     <span class="deal-chip en-only">Starting at THB 900 / 30 min</span>
-    <span class="deal-chip th-only">คุณได้ 70% · 630 บาท</span>
-    <span class="deal-chip en-only">You keep 70% · THB 630</span>
+    <span class="deal-chip th-only">ค่าธรรมเนียมแพลตฟอร์ม 30%</span>
+    <span class="deal-chip en-only">30% platform fee</span>
     <span class="deal-chip th-only">ไม่มีค่าสมาชิก</span>
     <span class="deal-chip en-only">No membership fee</span>
   </div>
@@ -238,10 +238,10 @@
     <div class="step-item">
       <div class="step-num">4</div>
       <div class="step-body">
-        <div class="step-title th-only">เซ็นสัญญาและเปิดใช้งานโปรไฟล์</div>
-        <div class="step-title en-only">Sign contract and go live</div>
-        <div class="step-sub th-only">หลังจากเซ็นสัญญา<br>profile เปิดให้ลูกค้าจองทันที</div>
-        <div class="step-sub en-only">Once signed,<br>your profile opens for client bookings</div>
+        <div class="step-title th-only">ยืนยันข้อตกลงและเปิดใช้งานโปรไฟล์</div>
+        <div class="step-title en-only">Confirm the agreement and go live</div>
+        <div class="step-sub th-only">ตอบกลับอีเมลแจ้งผลอนุมัติเพื่อยืนยันข้อตกลงที่ปรึกษา<br>จากนั้นโปรไฟล์เปิดให้ลูกค้าจองได้</div>
+        <div class="step-sub en-only">Reply to your approval email to accept the Advisor Agreement,<br>then your profile opens for client bookings</div>
       </div>
     </div>
   </div>
@@ -308,7 +308,7 @@
         <label class="th-only">คำนำหน้า / วุฒิ <span class="req">*</span></label>
         <label class="en-only">Title / credential <span class="req">*</span></label>
         <select name="title" required>
-          <option value="">—</option>
+          <option value="">-</option>
           <option value="dds">ทพ. / ทพญ. (Dentist, DDS)</option>
           <option value="dds-specialist">ทันตแพทย์เฉพาะทาง (Specialist)</option>
           <option value="md">นพ. / พญ. (Physician, MD)</option>
@@ -324,7 +324,7 @@
         <label class="th-only">เพศ (ไม่บังคับ)</label>
         <label class="en-only">Gender (optional)</label>
         <select name="gender">
-          <option value="">—</option>
+          <option value="">-</option>
           <option value="f">หญิง / Female</option>
           <option value="m">ชาย / Male</option>
           <option value="nb">ไม่ระบุ / Prefer not to say</option>
@@ -576,15 +576,15 @@
         <label class="th-only">ราคาที่คุณต้องการต่อ 30 นาที (บาท) <span class="req">*</span></label>
         <label class="en-only">Your rate per 30 min session (THB) <span class="req">*</span></label>
         <input type="number" name="rate_per_session" required min="500" max="10000" step="50" placeholder="900" />
-        <span class="hint th-only">ค่ามาตรฐานบนแพลตฟอร์มคือ 900 บาท คุณตั้งราคาตัวเองได้ Valixon รับ 30% ของทุกครั้ง คุณได้เต็ม 70%</span>
-        <span class="hint en-only">Standard rate on the platform is THB 900. You can set your own. Valixon takes 30%, you keep 70% of every session.</span>
+        <span class="hint th-only">ค่ามาตรฐานบนแพลตฟอร์มคือ 900 บาท คุณตั้งราคาตัวเองได้ Valixon หักค่าธรรมเนียมแพลตฟอร์ม 30% ของค่าปรึกษาแต่ละครั้ง</span>
+        <span class="hint en-only">Standard rate on the platform is THB 900. You can set your own. Valixon charges a 30% platform fee on each session.</span>
       </div>
       <div class="field">
-        <label class="th-only">รายได้ของคุณต่อครั้ง (ประมาณการ)</label>
-        <label class="en-only">Your earnings per session (estimated)</label>
+        <label class="th-only">รายได้ของคุณต่อครั้ง (ประมาณการ ก่อนภาษี)</label>
+        <label class="en-only">Your earnings per session (estimate, before tax)</label>
         <input type="text" name="rate_preview" readonly value="630 บาท" style="background:var(--mint);color:var(--teal-dark);font-weight:800;" />
-        <span class="hint th-only">อัปเดตอัตโนมัติเมื่อคุณเปลี่ยนราคาด้านซ้าย (70% ของราคาที่ตั้ง)</span>
-        <span class="hint en-only">Auto-updates when you change the rate on the left (70% of your chosen rate).</span>
+        <span class="hint th-only">อัปเดตอัตโนมัติเมื่อคุณเปลี่ยนราคา คิดจากราคาที่ตั้งหลังหักค่าธรรมเนียม 30% ยังไม่หักภาษีที่เกี่ยวข้อง ตามข้อ 5 ของข้อตกลงที่ปรึกษา</span>
+        <span class="hint en-only">Updates as you change your rate. It is your rate less the 30% fee, before any tax due under section 5 of the Advisor Agreement.</span>
       </div>
     </div>
   </div>
@@ -596,13 +596,13 @@
       <div class="section-title th-only">การรับเงิน</div>
       <div class="section-title en-only">Payout</div>
     </div>
-    <p class="section-desc th-only">เราโอนให้บัญชีของคุณทุกวันที่ 1 ของเดือน ค่าธรรมเนียมโอนรวมอยู่ในส่วนของ Valixon แล้ว คุณได้ 70% เต็มจากราคาที่ตั้งไว้ต่อครั้ง</p>
-    <p class="section-desc en-only">We transfer on the 1st of each month. Transfer fees are covered by Valixon. You receive 70% of your chosen rate per session.</p>
+    <p class="section-desc th-only">เราโอนยอดคงเหลือหลังหักค่าธรรมเนียมแพลตฟอร์มและภาษีที่เกี่ยวข้อง เข้าบัญชีของคุณทุกวันที่ 1 ของเดือน ค่าธรรมเนียมโอนรวมอยู่ในส่วนของ Valixon แล้ว</p>
+    <p class="section-desc en-only">We transfer the balance after the platform fee and any tax due on the 1st of each month. Transfer fees are covered by Valixon.</p>
 
     <div class="row row-full">
       <div class="field">
-        <label class="th-only">ส่วนแบ่ง 70% ของคุณ <span class="req">*</span></label>
-        <label class="en-only">Your 70% share <span class="req">*</span></label>
+        <label class="th-only">ส่วนแบ่งของคุณ <span class="req">*</span></label>
+        <label class="en-only">Your share <span class="req">*</span></label>
         <select name="donation_choice" id="donation-choice" required>
           <option value="keep">รับเองทั้งหมด / Keep all of it</option>
           <option value="part">บริจาคบางส่วน / Donate part of it</option>
@@ -638,7 +638,7 @@
         <label class="th-only">ธนาคาร <span class="req">*</span></label>
         <label class="en-only">Bank <span class="req">*</span></label>
         <select name="bank" required>
-          <option value="">—</option>
+          <option value="">-</option>
           <option>กสิกรไทย (KBank)</option>
           <option>ไทยพาณิชย์ (SCB)</option>
           <option>กรุงเทพ (BBL)</option>
@@ -729,8 +729,8 @@
       <div class="agree-item">
         <input type="checkbox" id="a2" name="agree2" required />
         <label for="a2">
-          <span class="th-only">ข้าพเจ้ายอมรับ<b> ส่วนแบ่งรายได้ 70% ต่อการปรึกษา</b> ที่ 630 บาท ต่อครั้งละ 30 นาที และ Valixon รับ 30% สำหรับค่าดำเนินการแพลตฟอร์ม รวมถึงค่าธรรมเนียมเมื่อที่ปรึกษายกเลิกหรือไม่มาตามนัด ตามข้อ 6 และ 8 ของเงื่อนไขการใช้งาน</span>
-          <span class="en-only">I accept the <b>70% revenue share</b> of THB 630 per 30 minute session. Valixon retains 30% for platform operations, and fees apply if an advisor cancels late or misses a session, under sections 6 and 8 of the Terms.</span>
+          <span class="th-only">ข้าพเจ้ายอมรับ<b> ค่าธรรมเนียมแพลตฟอร์ม 30% ของค่าปรึกษา</b> และภาษีบนค่าธรรมเนียมตามที่กฎหมายกำหนด (ถ้ามี) ซึ่งที่ปรึกษาเป็นผู้รับภาระ รวมถึงค่าธรรมเนียมเมื่อที่ปรึกษายกเลิกหรือไม่มาตามนัด ตามข้อ 6 และ 8 ของเงื่อนไขการใช้งาน และ<a href="advisor-agreement.html" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">ข้อตกลงที่ปรึกษา</a></span>
+          <span class="en-only">I accept the <b>30% platform fee</b> on each session, plus any tax on that fee required by law, which the advisor bears. Fees also apply if an advisor cancels late or misses a session, under sections 6 and 8 of the Terms and the <a href="advisor-agreement.html" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;">Advisor Agreement</a>.</span>
         </label>
       </div>
       <div class="agree-item">
@@ -952,13 +952,13 @@
     });
   });
 
-  // Live 70% rate preview
+  // Live earnings preview: rate less the 30% platform fee, before tax
   var rateInput = document.querySelector('input[name="rate_per_session"]');
   var ratePreview = document.querySelector('input[name="rate_preview"]');
   if (rateInput && ratePreview){
     function updatePreview(){
       var v = parseInt(rateInput.value, 10);
-      if (isNaN(v) || v <= 0){ ratePreview.value = '—'; return; }
+      if (isNaN(v) || v <= 0){ ratePreview.value = '-'; return; }
       ratePreview.value = Math.round(v * 0.7).toLocaleString() + ' บาท';
     }
     rateInput.addEventListener('input', updatePreview);
