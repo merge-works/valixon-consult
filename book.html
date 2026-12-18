@@ -160,12 +160,12 @@
 <section class="book-success" id="success">
   <div class="success-ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
   <h2>
-    <span class="th-only">จองเรียบร้อยแล้ว</span>
-    <span class="en-only">Booking confirmed</span>
+    <span class="th-only">ได้รับคำขอจองแล้ว</span>
+    <span class="en-only">Booking request received</span>
   </h2>
   <p>
-    <span class="th-only">ระบบส่งลิงก์ Zoom และรายละเอียดการชำระเงินไปที่อีเมลและ Line ของคุณแล้ว คุณดูการจองได้ทุกเมื่อในหน้าหลัก</span>
-    <span class="en-only">The Zoom link and payment details are on their way to your email and Line. You can view the booking anytime from your dashboard.</span>
+    <span class="th-only">ทีม Valixon จะติดต่อกลับทางอีเมลและ Line เพื่อยืนยันที่ปรึกษา วันเวลา และวิธีชำระเงิน ยังไม่มีการเรียกเก็บเงินใดๆ จนกว่าจะยืนยันนัด</span>
+    <span class="en-only">The Valixon team will contact you by email and Line to confirm your advisor, time and how to pay. Nothing is charged until your session is confirmed.</span>
   </p>
   <div class="success-detail" id="success-detail"></div>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
@@ -182,20 +182,20 @@
   <!-- ADVISOR SIDE -->
   <div class="adv">
     <div class="adv-head">
-      <div class="adv-photo">V</div>
+      <div class="adv-photo" id="adv-photo">V</div>
       <div class="adv-info">
-        <div class="adv-badges">
+        <div class="adv-badges" id="adv-badges">
           <span class="adv-badge th-only">จับคู่โดยทีม Valixon</span>
           <span class="adv-badge en-only">Matched by Valixon</span>
         </div>
-        <h2 class="th-only">ที่ปรึกษาที่ตรงกับหัวข้อของคุณ</h2>
-        <h2 class="en-only">An advisor matched to your topic</h2>
-        <div class="role th-only">ผ่านการสัมภาษณ์และยืนยันตัวตนแล้ว</div>
-        <div class="role en-only">Interviewed and identity-checked</div>
+        <h2 class="th-only" id="adv-name-th">ที่ปรึกษาที่ตรงกับหัวข้อของคุณ</h2>
+        <h2 class="en-only" id="adv-name-en">An advisor matched to your topic</h2>
+        <div class="role th-only" id="adv-role-th">ผ่านการสัมภาษณ์และยืนยันตัวตนแล้ว</div>
+        <div class="role en-only" id="adv-role-en">Interviewed and identity-checked</div>
       </div>
     </div>
-    <p class="adv-bio th-only">เลือกวันและเวลาที่สะดวก ทีม Valixon จะจับคู่ที่ปรึกษาที่เคยเจอเรื่องเดียวกับคุณ และยืนยันชื่อที่ปรึกษาทางอีเมลและ Line ก่อนถึงเวลานัด</p>
-    <p class="adv-bio en-only">Pick a day and time that suits you. Valixon matches you with an advisor who has faced the same situation, and confirms their name by email and Line before the session.</p>
+    <p class="adv-bio th-only" id="adv-bio-th">เลือกวันและเวลาที่สะดวก ทีม Valixon จะจับคู่ที่ปรึกษาที่เคยเจอเรื่องเดียวกับคุณ และยืนยันชื่อที่ปรึกษาทางอีเมลและ Line ก่อนถึงเวลานัด</p>
+    <p class="adv-bio en-only" id="adv-bio-en">Pick a day and time that suits you. Valixon matches you with an advisor who has faced the same situation, and confirms their name by email and Line before the session.</p>
   </div>
 
   <!-- BOOKING PANEL -->
@@ -246,8 +246,8 @@
         </div>
       </div>
       <div class="mini-field">
-        <label class="th-only">ตั้งรหัสผ่าน (สร้างบัญชี) </label>
-        <label class="en-only">Create a password</label>
+        <label class="th-only">ตั้งรหัสผ่าน (ไม่บังคับ)</label>
+        <label class="en-only">Create a password (optional)</label>
         <input type="password" id="c-pw" minlength="8" />
         <span style="font-size:12px;color:var(--muted);">
           <span class="th-only">ใช้เข้าสู่ระบบและดูการจองของคุณ</span>
@@ -260,23 +260,23 @@
       <div class="total-row">
         <span class="th-only">ค่าปรึกษา 30 นาที</span>
         <span class="en-only">30 min session</span>
-        <b>฿900</b>
+        <b id="fee-amt">฿900</b>
       </div>
       <div class="total-row" style="font-size:12px;">
         <span class="th-only">ที่ปรึกษาได้รับ 70%</span>
         <span class="en-only">Advisor receives 70%</span>
-        <span>฿630</span>
+        <span id="share-amt">฿630</span>
       </div>
       <div class="total-row">
-        <span class="th-only">ยอดชำระวันนี้</span>
-        <span class="en-only">Pay today</span>
-        <b>฿900</b>
+        <span class="th-only">ชำระเมื่อยืนยันนัดแล้ว</span>
+        <span class="en-only">Pay once your session is confirmed</span>
+        <b id="pay-amt">฿900</b>
       </div>
     </div>
 
     <button type="button" class="btn btn-primary" id="confirm-btn" style="width:100%;" disabled>
-      <span class="th-only">ยืนยันและชำระเงิน</span>
-      <span class="en-only">Confirm and pay</span>
+      <span class="th-only">ส่งคำขอจอง</span>
+      <span class="en-only">Send booking request</span>
     </button>
     <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">
       <span class="th-only">ยกเลิกฟรีก่อนคุย 1 สัปดาห์ · ยกเลิก 72 ชม. ถึง 1 สัปดาห์ คืน 50% · น้อยกว่า 72 ชม. หรือไม่มาตามนัด ไม่คืนเงิน · <a href="terms.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">ดูเงื่อนไข</a></span>
@@ -320,6 +320,27 @@
   // Read ?topic=&advisor=
   var qs = new URLSearchParams(window.location.search);
   var topic = qs.get('topic') || 'wellness';
+  var advisorId = (qs.get('advisor') || '').replace(/[^\w-]/g, '');
+  var advisor = null, fee = 900;
+  var FEED = 'https://script.google.com/macros/s/AKfycbxA1AGyxjFG1UAHV4jww7aLJXTZLTHllY55uUN9Epf-xLeznVvss5hK0tTxs_2lQ0qW/exec';
+  function setText(id, t){ var el = document.getElementById(id); if (el) el.textContent = t; }
+  function showAdvisor(a){
+    advisor = a; fee = Number(a.rate) || 900;
+    setText('adv-name-th', a.name); setText('adv-name-en', a.name);
+    setText('adv-role-th', a.role || ''); setText('adv-role-en', a.role || '');
+    setText('adv-bio-th', 'เลือกวันและเวลาที่สะดวก ทีม Valixon จะยืนยันนัดกับ ' + a.name + ' และแจ้งคุณทางอีเมลและ Line');
+    setText('adv-bio-en', 'Pick a day and time that suits you. The Valixon team will confirm the session with ' + a.name + ' and let you know by email and Line.');
+    var b = document.getElementById('adv-badges'); if (b) b.style.display = 'none';
+    var ph = document.getElementById('adv-photo');
+    if (ph){ if (a.photo){ ph.innerHTML = ''; var im = document.createElement('img'); im.src = a.photo; im.alt = a.name; im.style.cssText = 'width:100%;height:100%;object-fit:cover;'; ph.appendChild(im); } else { ph.textContent = (a.name || 'V').charAt(0); } }
+    setText('fee-amt', '฿' + fee); setText('pay-amt', '฿' + fee); setText('share-amt', '฿' + Math.round(fee * 0.7));
+  }
+  if (advisorId){
+    fetch(FEED + '?feed=advisors').then(function(r){ return r.json(); }).then(function(d){
+      var a = (d.advisors || []).filter(function(x){ return x.id === advisorId; })[0];
+      if (a) showAdvisor(a);
+    }).catch(function(){});
+  }
   if (!TOPICS[topic]) topic = 'wellness';
   var isEn = document.body.classList.contains('en');
   document.getElementById('topic-name').textContent = TOPICS[topic].th;
@@ -416,11 +437,34 @@
     // Create account if new
     var users = {};
     try { users = JSON.parse(localStorage.getItem('valixon_consult_users') || '{}'); } catch(e){}
-    if (!users[email]){
-      if (!pw || pw.length < 8){
-        alert(en ? 'Please create a password (at least 8 characters) so you can view your bookings.' : 'กรุณาตั้งรหัสผ่าน (อย่างน้อย 8 ตัวอักษร) เพื่อดูการจองของคุณ');
-        return;
-      }
+    if (pw && pw.length < 8){
+      alert(en ? 'Passwords need at least 8 characters, or leave it blank.' : 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร หรือเว้นว่างไว้');
+      return;
+    }
+
+    // Send the request to Valixon intake (Google Sheet + GHL + team email). Password is never included.
+    var who = advisor ? advisor.name + ' (' + advisor.id + ')' : (advisorId ? advisorId : 'Matched by Valixon');
+    try {
+      fetch(FEED, {
+        method: 'POST', mode: 'no-cors',
+        body: JSON.stringify({
+          source: 'consult-client',
+          first_name: document.getElementById('c-fn').value.trim(),
+          last_name: document.getElementById('c-ln').value.trim(),
+          name: (document.getElementById('c-fn').value + ' ' + document.getElementById('c-ln').value).trim(),
+          email: email,
+          phone: document.getElementById('c-phone').value.trim(),
+          line_id: document.getElementById('c-line').value.trim(),
+          focus_topics: [topic],
+          focus_detail: 'BOOKING REQUEST · ' + selectedDate + ' ' + selectedTime + ' (Thailand time) · Advisor: ' + who + ' · Fee: THB ' + fee,
+          urgency: 'booking',
+          lang: en ? 'en' : 'th',
+          language: en ? 'en' : 'th'
+        })
+      }).catch(function(){});
+    } catch(_){}
+
+    if (!users[email] && pw){
       users[email] = {
         role:'client', status:'active',
         first_name: document.getElementById('c-fn').value,
@@ -445,14 +489,15 @@
       id: 'b_' + Date.now().toString(36),
       client_email: email,
       client_name: (document.getElementById('c-fn').value + ' ' + document.getElementById('c-ln').value).trim(),
-      advisor_id: 'match',
-      advisor_name: 'Matched by Valixon',
+      advisor_id: advisor ? advisor.id : 'match',
+      advisor_name: advisor ? advisor.name : 'Matched by Valixon',
       topic: topic,
       date: selectedDate,
       time: selectedTime,
       status: 'upcoming',
-      price: 900,
-      advisor_share: 630,
+      status_note: 'requested',
+      price: fee,
+      advisor_share: Math.round(fee * 0.7),
       created_at: new Date().toISOString()
     };
     var bookings = [];
@@ -462,9 +507,9 @@
 
     // Success
     var detail = '<b>' + (en ? TOPICS[topic].en : TOPICS[topic].th) + '</b><br>' +
-                 (en ? 'Valixon will confirm your advisor by email and Line' : 'ทีม Valixon จะยืนยันชื่อที่ปรึกษาทางอีเมลและ Line') + '<br>' +
-                 selectedDate + ' · ' + selectedTime + '<br>' +
-                 (en ? 'Paid: ฿900' : 'ชำระ: ฿900');
+                 (advisor ? advisor.name : (en ? 'Valixon will confirm your advisor by email and Line' : 'ทีม Valixon จะยืนยันชื่อที่ปรึกษาทางอีเมลและ Line')) + '<br>' +
+                 selectedDate + ' · ' + selectedTime + (en ? ' (Thailand time)' : ' (เวลาประเทศไทย)') + '<br>' +
+                 (en ? 'Fee: ฿' + fee + ' · pay once confirmed' : 'ค่าปรึกษา ฿' + fee + ' · ชำระเมื่อยืนยันนัด');
     document.getElementById('success-detail').innerHTML = detail;
     document.getElementById('book-grid').style.display = 'none';
     document.getElementById('success').classList.add('show');

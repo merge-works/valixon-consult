@@ -756,7 +756,7 @@
       var tags = (a.topics || []).slice(0, 4).map(function(t){ return T_TH[t] ? '<span class="adv-exp-tag"><span class="th-only">' + T_TH[t] + '</span><span class="en-only">' + T_EN[t] + '</span></span>' : ''; }).join('');
       var badges = (a.donates ? '<span class="adv-badge soft"><span class="th-only">บริจาคค่าตอบแทน</span><span class="en-only">Donates fee</span></span>' : '') +
         (a.mbti ? '<span class="adv-badge soft">' + esc(a.mbti) + '</span>' : '');
-      var href = /^https:\/\//.test(a.calendar_url) ? esc(a.calendar_url) : 'signup.html';
+      var href = /^https:\/\//.test(a.calendar_url) ? esc(a.calendar_url) : 'book.html?advisor=' + encodeURIComponent(a.id) + '&topic=' + encodeURIComponent((a.topics || [])[0] || '');
       var tgt = /^https:\/\//.test(a.calendar_url) ? ' target="_blank" rel="noopener"' : '';
       return '<div class="adv-card"><div class="adv-photo">' + photo + '</div>' +
         (badges ? '<div class="adv-badge-row">' + badges + '</div>' : '') +
